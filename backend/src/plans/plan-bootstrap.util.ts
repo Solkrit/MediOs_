@@ -43,7 +43,7 @@ const STARTER_FEATURES: FeatureKey[] = [
 ];
 
 /** Former PROFESSIONAL tier — unchanged feature membership. */
-const GROWTH_FEATURES: FeatureKey[] = [
+export const GROWTH_FEATURES: FeatureKey[] = [
   ...STARTER_FEATURES,
   FeatureKey.PHARMACY,
   FeatureKey.DIAGNOSTICS,
