@@ -68,6 +68,8 @@ Then open:
 
 ## Deploying without online payments
 
+For the first hosted hospital and administrator, follow [Hosted demo setup](HOSTED_SETUP.md).
+
 Set `RAZORPAY_ENABLED=false` and `RAZORPAY_MOCK_MODE=false` in the hosting
 environment when deploying hospital workflows before configuring Razorpay.
 Production startup then does not require `RAZORPAY_KEY_ID`,
