@@ -14,6 +14,7 @@ import type { Request } from 'express';
 import { HospitalRazorpayConfigService } from './hospital-razorpay-config.service';
 import { PaymentsService } from './payments.service';
 import { ApiPublicTag } from '../common/swagger/swagger-api.decorators';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 
 @ApiPublicTag('Webhooks')
 @Controller('webhooks')
@@ -30,6 +31,7 @@ export class RazorpayWebhookController {
     @Req() req: RawBodyRequest<Request>,
     @Headers('x-razorpay-signature') signature?: string,
   ) {
+    assertRazorpayEnabled();
     const rawBody = req.rawBody;
 
     if (!rawBody) {
@@ -49,6 +51,7 @@ export class RazorpayWebhookController {
     },
     @Headers('x-razorpay-signature') signature?: string,
   ) {
+    assertRazorpayEnabled();
     const rawBody = req.rawBody;
 
     if (!rawBody) {

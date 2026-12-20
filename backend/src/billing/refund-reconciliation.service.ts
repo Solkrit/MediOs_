@@ -23,6 +23,7 @@ import {
   RazorpayMerchantContext,
 } from './razorpay-merchant.types';
 import { providerAmountsMatch } from './utils/razorpay-amount.util';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 
 @Injectable()
 export class RefundReconciliationService {
@@ -39,6 +40,7 @@ export class RefundReconciliationService {
     hospitalId: string,
     context: RefundReconciliationContext = {},
   ): Promise<RefundReconciliationResult> {
+    assertRazorpayEnabled();
     const refund = await this.prisma.refund.findFirst({
       where: { id: refundId, hospitalId },
     });

@@ -30,6 +30,7 @@ import {
 } from './razorpay-merchant.types';
 import { InvoiceSplitPayerService } from './invoice-split-payer.service';
 import { providerAmountsMatch } from './utils/razorpay-amount.util';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 
 const UNPAID_LINK_STATUSES = new Set(['created', 'issued', 'partially_paid']);
 const TERMINAL_FAILURE_LINK_STATUSES = new Set(['cancelled', 'expired']);
@@ -50,6 +51,7 @@ export class PaymentReconciliationService {
     hospitalId: string,
     context: PaymentReconciliationContext = {},
   ): Promise<PaymentReconciliationResult> {
+    assertRazorpayEnabled();
     const payment = await this.prisma.payment.findFirst({
       where: { id: paymentId, hospitalId },
     });

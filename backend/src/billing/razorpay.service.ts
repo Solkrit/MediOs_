@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import Razorpay from 'razorpay';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 import {
   mapProviderError,
   mapReadProviderError,
@@ -138,6 +139,7 @@ export class RazorpayService {
     input: CreatePaymentLinkInput,
     merchant?: RazorpayMerchantContext,
   ): Promise<CreatePaymentLinkResult> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       if (input.mockFail === 'permanent') {
         throw new RazorpayError('permanent', 'Mock Razorpay payment link rejection');
@@ -209,6 +211,7 @@ export class RazorpayService {
     input: CreateRefundInput,
     merchant?: RazorpayMerchantContext,
   ): Promise<CreateRefundResult> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       if (input.mockFail === 'permanent' || input.reason === 'MOCK_REFUND_FAIL') {
         throw new RazorpayError('permanent', 'Mock Razorpay refund rejection');
@@ -269,6 +272,7 @@ export class RazorpayService {
     paymentLinkId: string,
     merchant?: RazorpayMerchantContext,
   ): Promise<PaymentLinkEntity> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       return {
         id: paymentLinkId,
@@ -293,6 +297,7 @@ export class RazorpayService {
     paymentId: string,
     merchant?: RazorpayMerchantContext,
   ): Promise<PaymentEntity> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       return { id: paymentId, status: 'captured', captured: true };
     }
@@ -315,6 +320,7 @@ export class RazorpayService {
     providerRefundId: string,
     merchant?: RazorpayMerchantContext,
   ): Promise<RefundEntity> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       return {
         id: providerRefundId,
@@ -343,6 +349,7 @@ export class RazorpayService {
     referenceId: string,
     merchant?: RazorpayMerchantContext,
   ): Promise<PaymentLinkEntity[]> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       return [];
     }
@@ -373,6 +380,7 @@ export class RazorpayService {
     providerPaymentId: string,
     merchant?: RazorpayMerchantContext,
   ): Promise<RefundEntity[]> {
+    assertRazorpayEnabled();
     if (process.env.RAZORPAY_MOCK_MODE === 'true') {
       return [];
     }

@@ -22,6 +22,7 @@ import { RAZORPAY_CHECKOUT_ADAPTER } from './razorpay-checkout.adapter';
 import type { RazorpayCheckoutAdapter } from './razorpay-checkout.adapter';
 import { RazorpayMerchantResolver } from './razorpay-merchant.resolver';
 import { roundMoney } from './utils/money.util';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 
 type User = { sub: string; hospitalId: string; branchId?: string | null };
 
@@ -40,6 +41,7 @@ export class PaymentCheckoutService {
     user: User,
     input: { invoiceId: string; idempotencyKey: string; amount: number },
   ) {
+    assertRazorpayEnabled();
     const invoice = await this.prisma.invoice.findFirst({
       where: { id: input.invoiceId, hospitalId: user.hospitalId },
     });

@@ -26,6 +26,7 @@ import { RejectRefundDto } from './dto/reject-refund.dto';
 import { RazorpayError } from './razorpay.errors';
 import { RazorpayMerchantResolver } from './razorpay-merchant.resolver';
 import { RazorpayService } from './razorpay.service';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 import { InvoiceSplitPayerService } from './invoice-split-payer.service';
 import { roundMoney, toDecimal } from './utils/money.util';
 
@@ -237,6 +238,7 @@ export class RefundsService {
     dto: CreateRefundDto,
     idempotencyKey: string,
   ) {
+    assertRazorpayEnabled();
     if (!idempotencyKey?.trim()) {
       throw new BadRequestException('X-Idempotency-Key header is required');
     }
@@ -323,6 +325,7 @@ export class RefundsService {
   }
 
   async approveRefund(user: AuthenticatedUser, refundId: string) {
+    assertRazorpayEnabled();
     const refund = await this.findOwnedRefund(user, refundId);
 
     if (refund.status !== RefundStatus.REQUESTED) {
@@ -452,6 +455,7 @@ export class RefundsService {
   }
 
   async executeApprovedRefund(user: AuthenticatedUser, refundId: string) {
+    assertRazorpayEnabled();
     const refund = await this.findOwnedRefund(user, refundId);
 
     if (refund.status !== RefundStatus.APPROVED) {
@@ -644,6 +648,7 @@ export class RefundsService {
     eventType: string,
     hospitalId?: string,
   ) {
+    assertRazorpayEnabled();
     const lookup = this.resolveRefundLookup(payload);
     let refund = await this.findRefundForWebhook(lookup, hospitalId);
 

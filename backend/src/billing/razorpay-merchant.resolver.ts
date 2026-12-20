@@ -6,6 +6,7 @@ import {
 } from '@prisma/client';
 import { FieldEncryptionService } from '../common/crypto/field-encryption.service';
 import { PrismaService } from '../common/prisma/prisma.service';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 import {
   MerchantCredentialMissingError,
   RazorpayMerchantContext,
@@ -19,6 +20,7 @@ export class RazorpayMerchantResolver {
   ) {}
 
   resolvePlatformMerchant(): RazorpayMerchantContext {
+    assertRazorpayEnabled();
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
 
@@ -36,6 +38,7 @@ export class RazorpayMerchantResolver {
   }
 
   async resolveForNewPayment(hospitalId: string): Promise<RazorpayMerchantContext> {
+    assertRazorpayEnabled();
     const config = await this.prisma.hospitalRazorpayConfig.findUnique({
       where: { hospitalId },
       include: {
@@ -55,6 +58,7 @@ export class RazorpayMerchantResolver {
   }
 
   async resolveForPayment(payment: Payment): Promise<RazorpayMerchantContext> {
+    assertRazorpayEnabled();
     if (
       !payment.merchantScope ||
       payment.merchantScope === RazorpayMerchantScope.PLATFORM

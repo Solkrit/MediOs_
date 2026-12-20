@@ -118,6 +118,33 @@ describe('validateProductionConfig (ABDM)', () => {
     expect(() => validateProductionConfig()).not.toThrow();
   });
 
+  it('allows explicitly disabled Razorpay without any provider secrets', () => {
+    withEnv({
+      RAZORPAY_ENABLED: 'false',
+      RAZORPAY_KEY_ID: '',
+      RAZORPAY_KEY_SECRET: '',
+      RAZORPAY_WEBHOOK_SECRET: '',
+    });
+    expect(() => validateProductionConfig()).not.toThrow();
+  });
+
+  it.each(['true', 'invalid', ''])('requires Razorpay credentials with enabled=%s', (value) => {
+    withEnv({ RAZORPAY_ENABLED: value, RAZORPAY_KEY_ID: '' });
+    expect(() => validateProductionConfig()).toThrow(/RAZORPAY_KEY_ID is required/);
+  });
+
+  it('still rejects mock payments in production when Razorpay is disabled', () => {
+    withEnv({ RAZORPAY_ENABLED: 'false', RAZORPAY_MOCK_MODE: 'true' });
+    expect(() => validateProductionConfig()).toThrow(/RAZORPAY_MOCK_MODE=true is not allowed/);
+  });
+
+  it.each(['JWT_SECRET', 'FIELD_ENCRYPTION_KEY', 'DATABASE_URL', 'CORS_ORIGINS'])(
+    'still requires %s with Razorpay disabled', (name) => {
+      withEnv({ RAZORPAY_ENABLED: 'false', [name]: '' });
+      expect(() => validateProductionConfig()).toThrow();
+    },
+  );
+
   it('fails when ABDM sandbox client id is missing', () => {
     withEnv({ ABDM_ENABLED: 'true', ABDM_SANDBOX_CLIENT_ID: '' });
     expect(() => validateProductionConfig()).toThrow(

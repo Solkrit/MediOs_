@@ -27,6 +27,7 @@ import { PAYMENT_RECONCILIATION_RESOLVABLE_STATUSES } from './payment-reconcilia
 import { RazorpayError } from './razorpay.errors';
 import { RazorpayMerchantResolver } from './razorpay-merchant.resolver';
 import { RazorpayService } from './razorpay.service';
+import { assertRazorpayEnabled } from '../common/config/razorpay.config';
 import { roundMoney, toDecimal } from './utils/money.util';
 import { verifyRazorpayWebhookSignature } from './utils/webhook-signature.util';
 import {
@@ -198,6 +199,7 @@ export class PaymentsService {
   }
 
   async initiatePayment(user: AuthenticatedUser, invoiceId: string) {
+    assertRazorpayEnabled();
     const { invoice, payment, amount } = await this.prisma.$transaction(
       async (tx) => {
         const lockedInvoice =
@@ -380,6 +382,7 @@ export class PaymentsService {
     signature: string | undefined,
     options: { hospitalId?: string; skipSignatureVerify?: boolean } = {},
   ) {
+    assertRazorpayEnabled();
     if (!options.skipSignatureVerify) {
       const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 

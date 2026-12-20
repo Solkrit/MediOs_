@@ -7,6 +7,7 @@ import {
 import { isMockModeEnabled, isProduction, parseBooleanEnv } from './app-environment';
 import { isWeakJwtSecret } from './jwt.config';
 import { parseCorsOrigins } from './cors.config';
+import { isRazorpayEnabled } from './razorpay.config';
 
 function requireNonEmpty(name: string): string {
   const value = process.env[name]?.trim();
@@ -52,7 +53,7 @@ export function validateProductionConfig(): void {
 
   assertMockDisabled('Razorpay', 'RAZORPAY_MOCK_MODE');
 
-  if (!isMockModeEnabled('RAZORPAY_MOCK_MODE')) {
+  if (isRazorpayEnabled()) {
     requireNonEmpty('RAZORPAY_KEY_ID');
     requireNonEmpty('RAZORPAY_KEY_SECRET');
     requireNonEmpty('RAZORPAY_WEBHOOK_SECRET');
