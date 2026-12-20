@@ -66,6 +66,33 @@ Then open:
 
 `/health` reports `database: "up"` once Postgres is ready.
 
+## Deploying without online payments
+
+Set `RAZORPAY_ENABLED=false` and `RAZORPAY_MOCK_MODE=false` in the hosting
+environment when deploying hospital workflows before configuring Razorpay.
+Production startup then does not require `RAZORPAY_KEY_ID`,
+`RAZORPAY_KEY_SECRET`, or `RAZORPAY_WEBHOOK_SECRET`. Database, JWT, CORS,
+field encryption, and other production configuration checks still apply.
+
+Disabled payment links, checkout, refund creation/approval/execution,
+payment/refund reconciliation, and Razorpay webhook processing return HTTP 503
+before payment processing. Existing payment/refund history remains readable
+subject to the usual authentication, permission, branch, and plan checks.
+Invoice management and the six hospital demo workflows remain available.
+Webhook rate limiting still runs before the controller.
+
+To enable online payments later, configure all three Razorpay secrets and set
+`RAZORPAY_ENABLED=true`. An absent, blank, or unrecognized flag retains the
+existing enabled behavior and requires credentials in production. Mock mode
+remains forbidden in production even when Razorpay is disabled. Enabling this
+flag does not implement the currently unconfigured checkout-order adapter.
+
+Schema migrations do not create hospital accounts or copy the local demo data
+into a hosted database. Initialize the hosted hospital and administrator
+separately before testing login. The checkpoint demo seed is intentionally local
+only; do not point it at Neon or run the development seed blindly against an
+existing database.
+
 ## Docker (full stack)
 
 One image runs both the API and the background worker (different commands). The scheduler runs **inside the API process only**.
