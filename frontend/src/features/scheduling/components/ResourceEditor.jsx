@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../../../context/AuthContext.jsx";
 import { schedulingService } from "../../../services/schedulingService.js";
-import SchedulingDialog from "./SchedulingDialog.jsx";
+import SchedulingDialog from "./CalendarDialog.jsx";
 
 export default function ResourceEditor({ branches, onSaved, onClose }) {
   const { user } = useAuth();

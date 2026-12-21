@@ -8,6 +8,7 @@ import AppointmentEditor from "../components/AppointmentEditor.jsx";
 import AppointmentDetails from "../components/AppointmentDetails.jsx";
 import ResourceEditor from "../components/ResourceEditor.jsx";
 import "../scheduling.css";
+import "../restoredCalendar.css";
 
 export default function CalendarPage() {
   const { user } = useAuth();
@@ -18,7 +19,8 @@ export default function CalendarPage() {
   const [view, setView] = useState("day");
   const [status, setStatus] = useState("");
   const [branchId, setBranchId] = useState(user.branchId || "");
-  const [resourceId, setResourceId] = useState("");
+  const [resourceId, setResourceId] = useState("" );
+  const [doctorId, setDoctorId] = useState("" );
   const [appointments, setAppointments] = useState([]);
   const [resources, setResources] = useState([]);
   const [branches, setBranches] = useState([]);
@@ -57,35 +59,33 @@ export default function CalendarPage() {
     });
     return () => { active = false; };
   }, [lookupRevision, canReadBranches]);
-  const visible = appointments.filter(appointment => !resourceId || appointment.resources.some(link => link.resourceId === resourceId));
+  const visible = appointments.filter(appointment => (!resourceId || appointment.resources.some(link => link.resourceId === resourceId)) && (!doctorId || appointment.resources.some(link => link.resourceId === doctorId)));
   const saved = (appointment, message = "Appointment saved.") => {
-    setNotice(message); setDate(dateKey(appointment.startAt)); setStatus(""); setResourceId(""); setBranchId(user.branchId || appointment.branchId || ""); setRevision(value => value + 1);
+    setNotice(message); setDate(dateKey(appointment.startAt)); setStatus(""); setResourceId(""); setDoctorId(""); setBranchId(user.branchId || appointment.branchId || ""); setRevision(value => value + 1);
   };
-  return <div className="connected-scheduling">
-    <header className="patient-page-header"><div><h1>Scheduling</h1><p>Appointments, doctors, rooms and resource reservations.</p></div>
-      {canManage && <div className="scheduling-buttons"><button className="secondary-action" disabled={lookupLoading} onClick={() => setResourceEditor(true)}>Add resource</button><button className="primary-action" disabled={!canReadPatients || lookupLoading || !resources.some(resource => resource.status === "ACTIVE")} onClick={() => setEditor({ appointment: null })}>New appointment</button></div>}
-    </header>
-    <p className="scheduling-note">All calendar times use India Standard Time (UTC+05:30).</p>
-    {notice && <p role="status" className="scheduling-notice">{notice}</p>}
-    {canManage && !canReadPatients && <p className="scheduling-note">Booking a new appointment requires permission to search patient records. Existing appointments can still be managed.</p>}
-    {lookupError && <p className="scheduling-error" role="alert">{lookupError} <button className="secondary-action" disabled={lookupLoading} onClick={() => setLookupRevision(value => value + 1)}>Retry options</button></p>}
-    {!lookupLoading && !lookupError && !resources.length && <p className="scheduling-note">No scheduling resources exist yet.{canManage ? " Add a doctor or room resource to start booking." : " Ask an administrator to configure scheduling resources."}</p>}
-    <div className="scheduling-toolbar">
-      <label className="scheduling-field">Calendar date<input aria-label="Calendar date" type="date" value={date} onChange={event => { if (event.target.value) setDate(event.target.value); }} /></label>
-      <label className="scheduling-field">Calendar view<select aria-label="Calendar view" value={view} onChange={event => setView(event.target.value)}><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label>
-      <label className="scheduling-field">Appointment status<select aria-label="Appointment status" value={status} onChange={event => setStatus(event.target.value)}><option value="">All statuses</option><option value="SCHEDULED">Scheduled</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option><option value="NO_SHOW">No-show</option></select></label>
-      <label className="scheduling-field">Resource filter<select aria-label="Resource filter" value={resourceId} onChange={event => setResourceId(event.target.value)}><option value="">All resources</option>{resources.map(resource => <option value={resource.id} key={resource.id}>{resource.name}{resource.status !== "ACTIVE" ? " (inactive)" : ""}</option>)}</select></label>
-      {!user.branchId && canReadBranches && <label className="scheduling-field">Branch filter<select aria-label="Branch filter" value={branchId} onChange={event => setBranchId(event.target.value)}><option value="">All permitted branches</option>{branches.map(branch => <option value={branch.id} key={branch.id}>{branch.name}</option>)}</select></label>}
-      <button className="secondary-action" disabled={loading} onClick={() => { setRevision(value => value + 1); setLookupRevision(value => value + 1); }}>Refresh calendar</button>
+  return <div className="scheduling-page restored-scheduling">
+    <div className="page-title-row"><div><h1>Scheduling</h1><p>Manage appointments, doctors, rooms and scheduling conflicts.</p></div>
+      {canManage && <button type="button" className="primary-action" disabled={!canReadPatients || lookupLoading || !!lookupError || !resources.some(resource => resource.status === 'ACTIVE')} onClick={() => setEditor({ appointment: null })}>+ New Appointment</button>}
     </div>
-    <section className="scheduling-calendar" aria-busy={loading}>
-      <header className="scheduling-calendar-heading"><div><h2>{view === "month" ? dateLabel(`${date.slice(0,7)}-01`).replace(/^1 /, "") : view === "week" ? `${dateLabel(window.days[0])} – ${dateLabel(window.days[6])}` : dateLabel(date)}</h2><small>{visible.length} appointments in this view</small></div>
-        <div className="scheduling-buttons"><button className="secondary-action" onClick={() => setDate(previous => navigateDate(previous, view, -1))}>Previous period</button><button className="secondary-action" onClick={() => setDate(dateKey())}>Today</button><button className="secondary-action" onClick={() => setDate(previous => navigateDate(previous, view, 1))}>Next period</button></div>
-      </header>
-      {loading ? <p className="scheduling-state" role="status">Loading appointments...</p> : error ? <div className="scheduling-state" role="alert"><p>{error}</p><button className="secondary-action" onClick={() => setRevision(value => value + 1)}>Retry calendar</button></div> : <CalendarView view={view} date={date} days={window.days} appointments={visible} onSelect={setSelectedId} />}
+    {notice && <p role="status" className="scheduling-notice">{notice}</p>}
+    {canManage && !canReadPatients && <p className="scheduling-note">Booking requires permission to search patient records. Existing appointments can still be managed.</p>}
+    {lookupError && <p className="scheduling-error" role="alert">{lookupError} <button className="secondary-action" disabled={lookupLoading} onClick={() => setLookupRevision(value => value + 1)}>Retry options</button></p>}
+    {!lookupLoading && !lookupError && !resources.length && <p className="scheduling-note">No scheduling resources exist yet.{canManage ? ' Add a doctor or room using Calendar options.' : ' Ask an administrator to configure resources.'}</p>}
+    <section className="schedule-toolbar">
+      <div className="schedule-filters"><div className="schedule-filter"><label htmlFor="calendar-doctor">Doctor</label><select id="calendar-doctor" value={doctorId} onChange={event => setDoctorId(event.target.value)}><option value="">All</option>{resources.filter(resource => resource.type === 'DOCTOR').map(resource => <option value={resource.id} key={resource.id}>{resource.name}{resource.status !== 'ACTIVE' ? ' (inactive)' : ''}</option>)}</select></div>
+        <div className="schedule-filter"><label htmlFor="calendar-department">Department</label><select id="calendar-department" disabled title="Departments are not recorded on scheduling resources by the current API"><option>Not recorded</option></select></div>
+      </div>
+      <div className="calendar-view-switcher">{['day', 'week', 'month'].map(option => <button type="button" key={option} aria-pressed={view === option} className={view === option ? 'selected' : ''} onClick={() => setView(option)}>{option.charAt(0).toUpperCase() + option.slice(1)}</button>)}</div>
     </section>
+    <details className="restored-calendar-options"><summary>Calendar options · India Standard Time</summary><div className="schedule-toolbar"><div className="schedule-filters">
+      <div className="schedule-filter"><label htmlFor="calendar-date">Calendar date</label><input id="calendar-date" type="date" value={date} onChange={event => { if (event.target.value) setDate(event.target.value); }} /></div>
+      <div className="schedule-filter"><label htmlFor="calendar-status">Appointment status</label><select id="calendar-status" value={status} onChange={event => setStatus(event.target.value)}><option value="">All statuses</option>{['SCHEDULED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'].map(value => <option key={value} value={value}>{value.replaceAll('_', ' ')}</option>)}</select></div>
+      <div className="schedule-filter"><label htmlFor="calendar-resource">Resource</label><select id="calendar-resource" value={resourceId} onChange={event => setResourceId(event.target.value)}><option value="">All resources</option>{resources.map(resource => <option value={resource.id} key={resource.id}>{resource.name}</option>)}</select></div>
+      {!user.branchId && canReadBranches && <div className="schedule-filter"><label htmlFor="calendar-branch">Branch</label><select id="calendar-branch" value={branchId} onChange={event => setBranchId(event.target.value)}><option value="">All permitted branches</option>{branches.map(branch => <option key={branch.id} value={branch.id}>{branch.name}</option>)}</select></div>}
+    </div><div className="scheduling-buttons"><button className="secondary-action" onClick={() => setDate(dateKey())}>Today</button><button className="secondary-action" disabled={loading} onClick={() => { setRevision(value => value + 1); setLookupRevision(value => value + 1); }}>Refresh calendar</button>{canManage && <button className="secondary-action" disabled={lookupLoading || !!lookupError} onClick={() => setResourceEditor(true)}>Add resource</button>}</div></div></details>
+    <div aria-busy={loading}>{loading ? <p className="scheduling-state" role="status">Loading appointments...</p> : error ? <div className="scheduling-state" role="alert"><p>{error}</p><button className="secondary-action" onClick={() => setRevision(value => value + 1)}>Retry calendar</button></div> : <CalendarView view={view} date={date} days={window.days} appointments={visible} onSelect={setSelectedId} onNavigate={direction => setDate(previous => navigateDate(previous, view, direction))} />}</div>
     {editor && <AppointmentEditor {...editor} date={date} defaultBranchId={branchId} resources={resources} branches={branches} onSaved={saved} onClose={() => setEditor(null)} />}
     {selectedId && <AppointmentDetails id={selectedId} onClose={() => setSelectedId(null)} onSaved={saved} onEdit={appointment => { setSelectedId(null); setEditor({ appointment }); }} />}
-    {resourceEditor && <ResourceEditor branches={branches} onClose={() => setResourceEditor(false)} onSaved={() => { setLookupRevision(value => value + 1); setNotice("Scheduling resource created."); }} />}
+    {resourceEditor && <ResourceEditor branches={branches} onClose={() => setResourceEditor(false)} onSaved={() => { setLookupRevision(value => value + 1); setNotice('Scheduling resource created.'); }} />}
   </div>;
 }

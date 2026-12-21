@@ -4,7 +4,7 @@ import { useAuth } from "../../../context/AuthContext.jsx";
 import { schedulingService } from "../../../services/schedulingService.js";
 import { patientName } from "../../patientCrm/patientData.js";
 import { dateKey, dateLabel, statusLabel, timeLabel } from "../schedulingData.js";
-import SchedulingDialog from "./SchedulingDialog.jsx";
+import SchedulingDialog from "./CalendarDialog.jsx";
 
 export default function AppointmentDetails({ id, onEdit, onSaved, onClose }) {
   const { user } = useAuth();

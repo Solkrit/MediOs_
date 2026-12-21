@@ -4,7 +4,7 @@ import { patientCrmService } from "../../../services/patientCrmService.js";
 import { schedulingService } from "../../../services/schedulingService.js";
 import { patientName } from "../../patientCrm/patientData.js";
 import { appointmentFields, appointmentPayload, resourcesForBranch } from "../schedulingData.js";
-import SchedulingDialog from "./SchedulingDialog.jsx";
+import SchedulingDialog from "./CalendarDialog.jsx";
 
 export default function AppointmentEditor({ appointment, resources, branches, date, defaultBranchId = "", onSaved, onClose }) {
   const { user } = useAuth();

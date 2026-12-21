@@ -1,0 +1,20 @@
+.restored-scheduling .schedule-filters { flex-wrap: wrap; }
+.restored-scheduling .schedule-filter input { min-height: 42px; padding: 9px 12px; background: #fff; border: 1px solid #c9cec8; border-radius: 6px; color: #073b3a; font: inherit; }
+.restored-scheduling .schedule-toolbar { flex-wrap: wrap; }
+.restored-scheduling .week-calendar { grid-template-columns: 75px repeat(7, minmax(130px, 1fr)); }
+.restored-scheduling .week-slot, .restored-scheduling .week-time-cell { height: 58px; overflow-y: auto; }
+.restored-scheduling .appointment-block { height: auto; margin-bottom: 4px; }
+.restored-scheduling .appointment-block span { font-size: 10px; }
+.restored-scheduling .day-slot { display: flex; flex-direction: column; gap: 5px; }
+.restored-scheduling .month-appointment { display: block; width: 100%; text-align: left; border: 0; font: inherit; font-size: 11px; cursor: pointer; overflow-wrap: anywhere; }
+.restored-scheduling .month-day { min-width: 0; }
+.restored-scheduling .outside-month { opacity: .6; }
+.restored-scheduling .appointment-card.cancelled, .restored-scheduling .appointment-card.no_show { background: #f1ddd7; border-left-color: #a84f3d; }
+.restored-scheduling button:focus-visible, .restored-calendar-dialog button:focus-visible { outline: 3px solid #a84f3d; outline-offset: 2px; }
+.restored-calendar-dialog { box-sizing: border-box; width: min(620px, calc(100vw - 40px)); color: #073b3a; }
+.restored-calendar-dialog::backdrop { background: rgba(7,35,32,.42); }
+.restored-calendar-dialog .scheduling-field { font-size: 13px; font-weight: 500; }
+.restored-calendar-dialog .scheduling-field :is(input, select, textarea) { min-height: 44px; padding: 10px 12px; border-color: #d5d6ce; border-radius: 7px; font-size: 14px; }
+.restored-calendar-dialog .scheduling-dialog-actions { margin-top: 26px; padding-top: 18px; border-top: 1px solid #dfe1da; }
+.restored-calendar-dialog .scheduling-details > div { padding: 12px; background: #fff; border: 1px solid #e0e1db; border-radius: 6px; }
+@media (max-width: 650px) { .restored-scheduling .page-title-row { flex-direction: column; gap: 15px; } .restored-scheduling .schedule-filter { width: 100%; } .restored-scheduling .schedule-filter select { width: 100%; } .restored-scheduling .appointment-card { flex-wrap: wrap; gap: 8px; } }
