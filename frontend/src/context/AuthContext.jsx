@@ -4,6 +4,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [loginStatus, setLoginStatus] = useState('');
   const [initializing, setInitializing] = useState(true);
   const [sessionError, setSessionError] = useState("");
   useEffect(() => {
@@ -24,10 +25,10 @@ export function AuthProvider({ children }) {
     document.addEventListener("visibilitychange", check);
     return () => { active = false; clearInterval(timer); document.removeEventListener("visibilitychange", check); };
   }, [user?.id]);
-  const login = async credentials => {
+  const login = async (credentials, options = {}) => {
     setLoading(true); setSessionError("");
-    try { return await authService.login(credentials); }
-    finally { setLoading(false); }
+    try { return await authService.login(credentials, { ...options, onStatus: setLoginStatus }); }
+    finally { setLoading(false); setLoginStatus(''); }
   };
   const logout = async () => {
     setLoading(true); setSessionError("");
@@ -35,6 +36,6 @@ export function AuthProvider({ children }) {
     catch (error) { setSessionError(error.message); }
     finally { setLoading(false); }
   };
-  return <AuthContext.Provider value={{ user, login, logout, loading, initializing, sessionError, isAuthenticated: !!user }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, login, logout, loading, loginStatus, initializing, sessionError, isAuthenticated: !!user }}>{children}</AuthContext.Provider>;
 }
 export const useAuth = () => useContext(AuthContext);

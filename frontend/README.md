@@ -20,3 +20,17 @@ apply after the app loads.
 Keep `VITE_API_BASE_URL` set to the Render backend's origin in the Vercel
 Production environment. The frontend rewrite does not proxy API requests;
 they continue to use that backend URL. Deploy after changing this configuration.
+
+## Login after backend inactivity
+
+Submitting the login form first checks the public backend `/health` endpoint.
+The existing paragraph and button show startup progress while the server wakes.
+Health requests may retry for up to two minutes, with each attempt limited to
+15 seconds and a short pause between attempts. Readiness requires both
+`status: "ok"` and `database: "up"`; temporary network failures, startup HTML and
+5xx responses do not count as ready.
+
+Credentials are submitted once after readiness. Login POSTs are never
+automatically replayed. Startup failure leaves the form available to retry, and
+leaving the page cancels the wait. This handles free-instance startup delays;
+it does not prevent the hosting provider from putting the server to sleep.

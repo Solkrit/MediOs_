@@ -1,12 +1,14 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { landingPath } from "../../../routes/staffPermissions";
 import { useAuth } from "../../../context/AuthContext";
 
 const LoginPage = () => {
   const navigate = useNavigate();
-  const { login, loading, initializing, user, sessionError } = useAuth();
+  const { login, loading, loginStatus, initializing, user, sessionError } = useAuth();
+  const submission = useRef(null);
+  useEffect(() => () => submission.current?.abort(), []);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,6 +18,7 @@ const LoginPage = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submission.current) return;
     setError("");
 
     if (!hospitalCode.trim() || !email.trim() || !password) {
@@ -23,12 +26,14 @@ const LoginPage = () => {
       return;
     }
 
+    const controller = new AbortController();
+    submission.current = controller;
     try {
-      const staff = await login({ hospitalCode: hospitalCode.trim(), email: email.trim(), password });
+      const staff = await login({ hospitalCode: hospitalCode.trim(), email: email.trim(), password }, { signal: controller.signal });
       navigate(landingPath(staff), { replace: true });
     } catch (error) {
-      setError(error.message || "Unable to log in. Please check your credentials.");
-    }
+      if (!controller.signal.aborted) setError(error.message || "Unable to log in. Please check your credentials.");
+    } finally { if (submission.current === controller) submission.current = null; }
   };
 
   if (initializing) return <p role="status">Checking your session...</p>;
@@ -156,7 +161,9 @@ const LoginPage = () => {
                 </div>
               </div>
 
-              <p>Your session is retained in this browser tab. Close the tab or sign out when finished.</p>
+              <p aria-live="polite" role={loading ? 'status' : undefined}>{loading && loginStatus === 'Starting server…'
+                ? 'Starting the server. This may take up to two minutes.'
+                : 'Your session is retained in this browser tab. Close the tab or sign out when finished.'}</p>
 
               {/* Error */}
 
@@ -176,7 +183,7 @@ const LoginPage = () => {
                 className="login-submit"
                 disabled={loading}
               >
-                {loading ? "Logging in..." : "Sign in"}
+                {loading ? loginStatus || "Logging in..." : error ? "Retry sign in" : "Sign in"}
               </button>
 
             </form>

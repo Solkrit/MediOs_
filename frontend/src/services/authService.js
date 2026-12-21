@@ -1,4 +1,5 @@
 import { ApiError, requestJson } from "./apiService.js";
+import { waitForServerReady } from "./serverReadiness.js";
 const KEY = "medios_staff_session_v1";
 let session = null, generation = 0, refreshFlight = null, restoreFlight = null;
 const listeners = new Set();
@@ -49,12 +50,17 @@ export async function authenticatedRequest(path, options = {}) {
 }
 export const authService = {
   subscribe(listener) { listeners.add(listener); return () => listeners.delete(listener); },
-  async login(credentials) {
+  async login(credentials, { signal, onStatus } = {}) {
     const version = ++generation; session = null; persist();
+    onStatus?.('Starting server…');
+    await waitForServerReady({ signal });
+    if (version !== generation || signal?.aborted) throw new ApiError('Sign-in cancelled. Please try again.');
+    onStatus?.('Logging in...');
     const received = tokens(await requestJson("/auth/login", { method: "POST", body: credentials }));
     try {
+      if (version !== generation || signal?.aborted) throw new ApiError("Sign-in cancelled. Please try again.");
       const user = profile(await requestJson("/users/me", { token: received.accessToken }));
-      if (version !== generation) throw new ApiError("Session changed. Please try again.");
+      if (version !== generation || signal?.aborted) throw new ApiError("Session changed. Please try again.");
       session = { ...received, user }; persist(); emit(user); return user;
     } catch (error) {
       await requestJson("/auth/logout", { method: "POST", token: received.accessToken, body: { refreshToken: received.refreshToken } }).catch(() => {});

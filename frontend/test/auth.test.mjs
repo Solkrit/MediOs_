@@ -4,18 +4,25 @@ import { readFile } from "node:fs/promises";
 import { landingPath, requiredPermission } from "../src/routes/staffPermissions.js";
 
 // Import the actual service with a test API URL; no browser/test dependencies needed.
-async function setup(handler, saved = null) {
+async function setup(handler, saved = null, { healthHandler } = {}) {
   const storage = new Map(saved ? [["medios_staff_session_v1", JSON.stringify(saved)]] : []);
   globalThis.sessionStorage = { getItem: key => storage.get(key) ?? null, setItem: (key,value) => storage.set(key,value), removeItem: key => storage.delete(key) };
   globalThis.fetch = async (url, options) => {
-    const result = await handler(new URL(url).pathname, options);
+    const path = new URL(url).pathname;
+    const result = path === '/health'
+      ? healthHandler ? await healthHandler(options) : { body: { status: 'ok', database: 'up' } }
+      : await handler(path, options);
     return new Response(JSON.stringify(result.body), { status: result.status || 200 });
   };
   const api = (await readFile(new URL("../src/services/apiService.js", import.meta.url), "utf8"))
     .replaceAll("import.meta.env", '({ VITE_API_BASE_URL: "https://api.test" })');
   const apiUrl = `data:text/javascript;base64,${Buffer.from(api).toString("base64")}`;
+  const readiness = (await readFile(new URL('../src/services/serverReadiness.js', import.meta.url), 'utf8'))
+    .replace("'./apiService.js'", JSON.stringify(apiUrl));
+  const readinessUrl = `data:text/javascript;base64,${Buffer.from(readiness).toString('base64')}`;
   const auth = (await readFile(new URL("../src/services/authService.js", import.meta.url), "utf8"))
-    .replace('"./apiService.js"', JSON.stringify(apiUrl));
+    .replace('"./apiService.js"', JSON.stringify(apiUrl))
+    .replace('"./serverReadiness.js"', JSON.stringify(readinessUrl));
   const module = await import(`data:text/javascript;base64,${Buffer.from(auth).toString("base64")}#${crypto.randomUUID()}`);
   return { ...module, storage };
 }
@@ -76,4 +83,59 @@ test("route permissions use backend names and unsupported routes fail closed",()
   assert.equal(requiredPermission("/staff/patients/123"),"patients:read");
   assert.equal(requiredPermission("/staff/whatsapp"),undefined);
   assert.equal(landingPath(user),"/staff/patients");
+});
+
+test('login waits for healthy database before sending credentials exactly once', async () => {
+  const calls = [], statuses = [];
+  const { authService } = await setup((path) => {
+    calls.push(path);
+    if (path === '/auth/login') return { body: issued };
+    return { body: user };
+  }, null, { healthHandler(options) {
+    assert.equal(options.method, 'GET');
+    assert.equal(options.body, undefined);
+    assert.equal(options.headers, undefined);
+    calls.push('/health');
+    return { body: { status: 'ok', database: 'up' } };
+  } });
+  await authService.login(credentials, { onStatus: value => statuses.push(value) });
+  assert.deepEqual(calls, ['/health', '/auth/login', '/users/me']);
+  assert.deepEqual(statuses, ['Starting server…', 'Logging in...']);
+});
+
+test('failed readiness never submits credentials or creates a session', async () => {
+  let posts = 0;
+  const { authService, storage } = await setup(() => { posts++; return { body: issued }; }, null,
+    { healthHandler: () => ({ status: 404, body: {} }) });
+  await assert.rejects(authService.login(credentials), /readiness check failed/);
+  assert.equal(posts, 0); assert.equal(storage.size, 0);
+});
+
+test('an interrupted login POST is never automatically replayed', async () => {
+  let posts = 0;
+  const { authService, storage } = await setup(path => {
+    assert.equal(path, '/auth/login'); posts++; throw new TypeError('Network connection lost');
+  });
+  await assert.rejects(authService.login(credentials), /Cannot reach/);
+  assert.equal(posts, 1); assert.equal(storage.size, 0);
+});
+
+test('leaving during readiness cancels without sending login credentials', async () => {
+  const controller = new AbortController(); let posts = 0;
+  const { authService, storage } = await setup(() => { posts++; return { body: issued }; }, null, {
+    healthHandler: () => { controller.abort(); return { body: { status: 'ok', database: 'up' } }; },
+  });
+  await assert.rejects(authService.login(credentials, { signal: controller.signal }));
+  assert.equal(posts, 0); assert.equal(storage.size, 0);
+});
+
+test('cancelling after credentials were sent revokes the issued session', async () => {
+  const controller = new AbortController(), calls = [];
+  const { authService, storage } = await setup(path => {
+    calls.push(path);
+    if (path === '/auth/login') { controller.abort(); return { body: issued }; }
+    assert.equal(path, '/auth/logout'); return { body: {} };
+  });
+  await assert.rejects(authService.login(credentials, { signal: controller.signal }), /cancelled/);
+  assert.deepEqual(calls, ['/auth/login', '/auth/logout']); assert.equal(storage.size, 0);
 });
