@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../../../context/AuthContext.jsx';
 import { ipdService } from '../../../../services/ipdService.js';
-import { ActionDialog, BranchField, LoadState, PatientPicker, useBranches } from '../../../operations/OperationsShared.jsx';
+import { BranchField, LoadState, PatientPicker, useBranches } from '../../../operations/OperationsShared.jsx';
 import { availableBeds, bedLabel, bedStatuses, bedTypes, instant, label, personName } from '../../../operations/operationsData.js';
-import SchedulingDialog from '../../../scheduling/components/SchedulingDialog.jsx';
+import { IpdActionDialog as ActionDialog, IpdDialog as SchedulingDialog } from '../components/IpdDialog.jsx';
+import '../restoredBedBoard.css';
+import { bedAppearance, groupBedRooms } from '../bedPresentation.js';
 
 function BedEditor({ bed, defaultBranch, branches, saved, onClose }) {
   const [form, setForm] = useState(bed || { branchId: defaultBranch, wardName: '', roomNumber: '', bedNumber: '', bedType: 'GENERAL', notes: '' });
@@ -22,11 +24,11 @@ function BedEditor({ bed, defaultBranch, branches, saved, onClose }) {
   </ActionDialog>;
 }
 
-function AdmissionEditor({ defaultBranch, branches, beds, saved, onClose }) {
+function AdmissionEditor({ defaultBranch, branches, beds, initialBed, saved, onClose }) {
   const { user } = useAuth();
   const [patient, setPatient] = useState(null);
-  const [branchId, setBranchId] = useState(user.branchId || defaultBranch);
-  const [bedId, setBedId] = useState('');
+  const [branchId, setBranchId] = useState(user.branchId || initialBed?.branchId || defaultBranch);
+  const [bedId, setBedId] = useState(initialBed?.id || '');
   const [reason, setReason] = useState('');
   const [options, setOptions] = useState(beds);
   const [loadingBeds, setLoadingBeds] = useState(true);
@@ -44,7 +46,7 @@ function AdmissionEditor({ defaultBranch, branches, beds, saved, onClose }) {
     await ipdService.createAdmission({ patientId: patient.id, branchId, ...(bedId ? { bedId } : {}), ...(reason.trim() ? { reason: reason.trim() } : {}) });
     saved('Patient admitted.', branchId);
   }}>
-    <PatientPicker selected={patient} onSelect={next => { setPatient(next); if (!user.branchId && next.branchId) { setBranchId(next.branchId); setBedId(''); } }} />
+    <PatientPicker selected={patient} onSelect={next => { setPatient(next); if (!user.branchId && next.branchId && next.branchId !== branchId) { setBranchId(next.branchId); setBedId(''); } }} />
     <BranchField required branches={branches} value={branchId} onChange={value => { setBranchId(value); setBedId(''); }} />
     {loadingBeds && <p role="status">Loading available beds…</p>}{bedError && <p role="alert">{bedError} <button type="button" onClick={() => setRevision(value => value + 1)}>Retry bed options</button></p>}
     <label className="scheduling-field">Initial bed<select disabled={loadingBeds || !!bedError} value={bedId} onChange={event => setBedId(event.target.value)}><option value="">Allocate later</option>{availableBeds(options, branchId).map(bed => <option key={bed.id} value={bed.id}>{bedLabel(bed)}</option>)}</select></label>
@@ -106,8 +108,10 @@ export default function BedBoardPage() {
   const [action, setAction] = useState(null);
   const [details, setDetails] = useState(null);
   const [bedAction, setBedAction] = useState(null);
+  const [selectedBedId, setSelectedBedId] = useState(null);
+  const [ward, setWard] = useState('');
   const refresh = () => setRevision(value => value + 1);
-  const saved = (message, targetBranch) => { setNotice(message); if (targetBranch) setBranchId(user.branchId || targetBranch); setSearch(''); setStatus(''); setAdmissionStatus(''); refresh(); };
+  const saved = (message, targetBranch) => { setNotice(message); if (targetBranch) setBranchId(user.branchId || targetBranch); setSearch(''); setStatus(''); setAdmissionStatus(''); setWard(''); setSelectedBedId(null); refresh(); };
   useEffect(() => {
     let active = true; setLoading(true); setError('');
     Promise.all([ipdService.beds({ branchId }), ipdService.admissions({ branchId })]).then(([beds, admissions]) => {
@@ -118,27 +122,52 @@ export default function BedBoardPage() {
   }, [branchId, revision]);
   const matches = value => value.toLowerCase().includes(search.trim().toLowerCase());
   const occupant = bed => admissions.find(a => a.status === 'ADMITTED' && a.currentBed?.id === bed.id);
-  const visibleBeds = beds.filter(bed => (!status || bed.status === status) && matches(`${bedLabel(bed)} ${occupant(bed) ? personName(occupant(bed).patient) : ''}`));
+  const visibleBeds = beds.filter(bed => (!ward || bed.wardName === ward) && (!status || bed.status === status) && matches(`${bedLabel(bed)} ${occupant(bed) ? personName(occupant(bed).patient) : ''}`));
   const visibleAdmissions = admissions.filter(a => (!admissionStatus || a.status === admissionStatus) && matches(`${personName(a.patient)} ${a.admissionNumber} ${bedLabel(a.currentBed)}`));
-  return <div className="connected-operations"><header className="patient-page-header"><div><h1>Bed management</h1><p>Live bed availability, patient admissions and transfers.</p></div>{canManage && <div className="operations-actions"><button className="secondary-action" onClick={() => setEditor({ bed: null })}>Add bed</button><button className="primary-action" disabled={!canReadPatients || loading || !!error} onClick={() => setAdmit(true)}>Admit patient</button></div>}</header>
+  const selectedBed = beds.find(bed => bed.id === selectedBedId);
+  const selectedAdmission = selectedBed ? occupant(selectedBed) : null;
+  return <div className="bed-board-page restored-bed-board">
+    <div className="page-title-row"><div><h1>Bed Allocation</h1><p>Monitor rooms, beds, patients, doctors and assigned staff.</p></div>
+      {canManage && <div className="operations-actions"><button className="secondary-action" onClick={() => setEditor({ bed: null })}>Add bed</button><button className="primary-action" disabled={!canReadPatients || loading || !!error} onClick={() => setAdmit({})}>Admit patient</button></div>}
+    </div>
     {notice && <p role="status">{notice}</p>}{lookups.error && <p role="alert">Branch options: {lookups.error} <button onClick={lookups.retry}>Retry branches</button></p>}
     {canManage && !canReadPatients && <p>Patient search permission is needed to create admissions. Existing admissions can still be managed.</p>}
-    <div className="operations-toolbar"><BranchField branches={lookups.branches} value={branchId} onChange={setBranchId} /><label className="scheduling-field">Search beds or patients<input value={search} onChange={event => setSearch(event.target.value)} /></label><label className="scheduling-field">Bed status<select value={status} onChange={event => setStatus(event.target.value)}><option value="">All bed statuses</option>{bedStatuses.map(value => <option key={value} value={value}>{label(value)}</option>)}</select></label><button className="secondary-action" disabled={loading} onClick={refresh}>Refresh board</button></div>
+    <div className="bed-summary">{bedStatuses.map(value => <div className="bed-summary-card" key={value}><span>{label(value)}</span><strong>{beds.filter(bed => bed.status === value).length}</strong></div>)}</div>
+    <div className="bed-board-controls">
+      <input className="bed-search" aria-label="Search beds or patients" placeholder="Search room, bed or patient..." value={search} onChange={event => setSearch(event.target.value)} />
+      <select aria-label="Floor" disabled title="Floors are not stored in the current bed API"><option>Floor not recorded</option></select>
+      <select aria-label="Ward" value={ward} onChange={event => setWard(event.target.value)}><option value="">All Wards</option>{[...new Set(beds.map(bed => bed.wardName))].map(value => <option key={value}>{value}</option>)}</select>
+      <select aria-label="Bed status" value={status} onChange={event => setStatus(event.target.value)}><option value="">All Status</option>{bedStatuses.map(value => <option key={value} value={value}>{label(value)}</option>)}</select>
+      <BranchField branches={lookups.branches} value={branchId} onChange={value => { setBranchId(value); setWard(''); }} />
+      <button className="secondary-action" disabled={loading} onClick={refresh}>Refresh board</button>
+    </div>
+    <div className="bed-legend">{bedStatuses.map(value => <span key={value}><i className={`legend-dot ${bedAppearance(value)}`} />{label(value)}</span>)}</div>
     <LoadState loading={loading} error={error} retry={refresh}>
-      <div className="operations-summary">{bedStatuses.map(value => <span key={value}>{label(value)}: <strong>{beds.filter(bed => bed.status === value).length}</strong></span>)}</div>
-      <section><h2>Bed board</h2>{!visibleBeds.length && <p>No beds match. Add beds or change your filters.</p>}<div className="operations-grid">{visibleBeds.map(bed => {
-        const admission = occupant(bed);
-        return <article key={bed.id} className="operations-card"><h3>{bedLabel(bed)}</h3><span className={`operations-badge ${bed.status}`}>{label(bed.status)}</span><p>{label(bed.bedType)} · {bed.branch?.name}</p>{admission && <p>{personName(admission.patient)} · {admission.admissionNumber}</p>}
-          {bed.status === 'OCCUPIED' && !admission && <p>Occupied; refresh to retrieve its current admission.</p>}
-          {canManage && <div className="operations-actions"><button className="secondary-action" onClick={() => setEditor({ bed })}>Edit bed</button>{['AVAILABLE', 'MAINTENANCE'].includes(bed.status) && <button className="secondary-action" onClick={() => setBedAction({ bed, status: bed.status === 'AVAILABLE' ? 'MAINTENANCE' : 'AVAILABLE' })}>{bed.status === 'AVAILABLE' ? 'Mark maintenance' : 'Mark available'}</button>}</div>}
-        </article>;
-      })}</div></section>
-      <section><h2>Admissions</h2><label className="scheduling-field">Admission status<select value={admissionStatus} onChange={event => setAdmissionStatus(event.target.value)}><option value="">All admissions</option>{['ADMITTED', 'DISCHARGED', 'CANCELLED'].map(value => <option value={value} key={value}>{label(value)}</option>)}</select></label>
+      <div className="compact-bed-board">{groupBedRooms(visibleBeds).map(group => <section className="ward-section" key={group.key}>
+        <div className="ward-heading"><div><span>{group.branch}</span><h2>{group.ward}</h2></div><small>{group.beds.length} beds shown</small></div>
+        <div className="room-list">{[...group.rooms].map(([roomNumber, roomBeds]) => <div className="compact-room" key={roomNumber}><div className="room-number"><span>ROOM</span><strong>{roomNumber}</strong></div><div className="room-beds">
+          {roomBeds.map(bed => <button type="button" key={bed.id} className={`compact-bed ${bedAppearance(bed.status)}`} onClick={() => setSelectedBedId(bed.id)} title={`${label(bed.status)}${occupant(bed) ? ` — ${personName(occupant(bed).patient)}` : ''}`} aria-label={`Room ${bed.roomNumber}, bed ${bed.bedNumber}, ${label(bed.status)}`}><span className="compact-bed-icon" aria-hidden="true">🛏</span><strong>{bed.bedNumber}</strong></button>)}
+        </div></div>)}</div>
+      </section>)}{!visibleBeds.length && <div className="no-beds">No beds match your current filters.</div>}</div>
+      <section className="ward-section restored-admissions"><div className="ward-heading"><h2>Admissions</h2></div><label className="scheduling-field">Admission status<select value={admissionStatus} onChange={event => setAdmissionStatus(event.target.value)}><option value="">All admissions</option>{['ADMITTED', 'DISCHARGED', 'CANCELLED'].map(value => <option value={value} key={value}>{label(value)}</option>)}</select></label>
         {!visibleAdmissions.length ? <p>No admissions match.</p> : <div className="operations-table-wrap"><table className="operations-table"><thead><tr><th>Patient / admission</th><th>Bed</th><th>Status</th><th>Actions</th></tr></thead><tbody>{visibleAdmissions.map(admission => <tr key={admission.id}><td>{personName(admission.patient)}<br />{admission.admissionNumber}</td><td>{bedLabel(admission.currentBed)}</td><td>{label(admission.status)}</td><td><div className="operations-actions"><button className="secondary-action" onClick={() => setDetails(admission.id)}>View history</button>{canManage && admission.status === 'ADMITTED' && <><button className="secondary-action" onClick={() => setAction({ admission, kind: admission.currentBed ? 'transfer' : 'allocate' })}>{admission.currentBed ? 'Transfer' : 'Allocate bed'}</button><button className="secondary-action" onClick={() => setAction({ admission, kind: 'discharge' })}>Discharge</button><button className="secondary-action" onClick={() => setAction({ admission, kind: 'cancel' })}>Cancel admission</button></>}</div></td></tr>)}</tbody></table></div>}
       </section>
     </LoadState>
+    {selectedBed && <SchedulingDialog title={`Room ${selectedBed.roomNumber} · Bed ${selectedBed.bedNumber}`} onClose={() => setSelectedBedId(null)}>
+      <p>{selectedBed.wardName} · {selectedBed.branch?.name}</p><div className={`bed-detail-status ${bedAppearance(selectedBed.status)}`}>{label(selectedBed.status).toUpperCase()}</div>
+      <div className="bed-detail-grid"><div><span>Patient</span><strong>{selectedAdmission ? personName(selectedAdmission.patient) : selectedBed.status === 'OCCUPIED' ? 'Refresh to retrieve admission' : 'No patient allocated'}</strong></div>
+        <div><span>Doctor</span><strong>Not recorded</strong></div><div><span>Assigned Staff</span><strong>Not recorded</strong></div><div><span>Bed Type</span><strong>{label(selectedBed.bedType)}</strong></div></div>
+      <div className="modal-actions"><button className="secondary-action" onClick={() => setSelectedBedId(null)}>Close</button>
+        {selectedAdmission && <button className="secondary-action" onClick={() => { setSelectedBedId(null); setDetails(selectedAdmission.id); }}>View history</button>}
+        {canManage && <><button className="secondary-action" onClick={() => { setSelectedBedId(null); setEditor({ bed: selectedBed }); }}>Edit bed</button>
+          {selectedAdmission && <><button className="secondary-action" onClick={() => { setSelectedBedId(null); setAction({ admission: selectedAdmission, kind: 'transfer' }); }}>Transfer</button><button className="primary-action" onClick={() => { setSelectedBedId(null); setAction({ admission: selectedAdmission, kind: 'discharge' }); }}>Discharge Patient</button></>}
+          {selectedBed.status === 'AVAILABLE' && canReadPatients && <button className="primary-action" onClick={() => { setSelectedBedId(null); setAdmit({ initialBed: selectedBed }); }}>Allocate Bed</button>}
+          {['AVAILABLE', 'MAINTENANCE'].includes(selectedBed.status) && <button className="secondary-action" onClick={() => { setSelectedBedId(null); setBedAction({ bed: selectedBed, status: selectedBed.status === 'AVAILABLE' ? 'MAINTENANCE' : 'AVAILABLE' }); }}>{selectedBed.status === 'AVAILABLE' ? 'Mark maintenance' : 'Mark Available'}</button>}
+        </>}
+      </div>
+    </SchedulingDialog>}
     {editor && <BedEditor {...editor} defaultBranch={branchId} branches={lookups.branches} saved={saved} onClose={() => setEditor(null)} />}
-    {admit && <AdmissionEditor defaultBranch={branchId} branches={lookups.branches} beds={beds} saved={saved} onClose={() => setAdmit(false)} />}
+    {admit && <AdmissionEditor defaultBranch={branchId} branches={lookups.branches} beds={beds} initialBed={admit.initialBed} saved={saved} onClose={() => setAdmit(false)} />}
     {action && <AdmissionAction action={action} beds={beds} saved={saved} onClose={() => setAction(null)} />}
     {details && <AdmissionDetails id={details} onClose={() => setDetails(null)} />}
     {bedAction && <ActionDialog title={`Mark bed ${label(bedAction.status).toLowerCase()}`} submitLabel="Confirm status change" onClose={() => setBedAction(null)} onSubmit={async () => { await ipdService.updateBed(bedAction.bed.id, { status: bedAction.status }); saved('Bed status updated.'); }}><p>{bedLabel(bedAction.bed)} will become {label(bedAction.status).toLowerCase()}.</p></ActionDialog>}

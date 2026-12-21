@@ -1,0 +1,13 @@
+.restored-bed-board .bed-board-controls .scheduling-field { display: contents; font-size: 0; }
+.restored-bed-board .bed-board-controls .scheduling-field select { width: auto; font-size: 14px; }
+.restored-bed-board .restored-admissions { margin-top: 24px; }
+.restored-bed-board .restored-admissions > .bed-board-controls { padding: 0 18px; }
+.restored-bed-board .restored-admissions table { width: 100%; }
+.restored-bed-board button:focus-visible, .restored-ipd-dialog button:focus-visible { outline: 3px solid #a84f3d; outline-offset: 2px; }
+.restored-ipd-dialog { box-sizing: border-box; color: #073b3a; }
+.restored-ipd-dialog::backdrop { background: rgba(7,59,58,.35); }
+.restored-ipd-dialog .scheduling-field { font-size: 12px; margin-bottom: 15px; }
+.restored-ipd-dialog .scheduling-field :is(input, select, textarea) { border-color: #1f2927; border-radius: 7px; }
+.restored-ipd-dialog .scheduling-form-grid { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+.restored-ipd-dialog .scheduling-patient-results { max-height: 190px; }
+.restored-ipd-dialog .modal-actions { flex-wrap: wrap; margin-top: 20px; }
