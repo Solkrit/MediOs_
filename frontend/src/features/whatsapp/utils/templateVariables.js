@@ -18,7 +18,7 @@ export const TEMPLATE_VARIABLES = [
   {
     key: "report_link",
     label: "Report Link",
-    sample: "https://reports.SwasthOS.in/RPT-20419",
+    sample: "https://reports.medios.in/RPT-20419",
   },
 ];
 

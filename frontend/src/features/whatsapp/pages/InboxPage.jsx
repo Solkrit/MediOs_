@@ -35,7 +35,7 @@ const buildValuesForConversation = (conversation) => {
     appointment_time: context?.appointment?.time || "",
     department: context?.department || "SwasthOS",
     hospital_name: "SwasthOS Hospital",
-    report_link: `https://reports.SwasthOS.in/RPT-${patient.id.slice(2)}`,
+    report_link: `https://reports.medios.in/RPT-${patient.id.slice(2)}`,
   };
 };
 

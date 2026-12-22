@@ -51,7 +51,7 @@ risk evaluation controls and communication preferences are not connected in this
 frontend slice. [Appointment scheduling](SCHEDULING.md) is now connected separately;
 the other hospital module screens still require their own API integrations.
 
-Old `SwasthOS_patients` browser data is not read, uploaded or deleted automatically.
+Old `medios_patients` browser data is not read, uploaded or deleted automatically.
 The connected patient screens do not create mock records or store patient details
 in localStorage. Real records use backend UUIDs, replacing demo IDs such as P001.
 Some unrelated demo screens may still display their own static patient examples.
@@ -61,7 +61,7 @@ Some unrelated demo screens may still display their own static patient examples.
 Run `npm test` and `npm run build` in `frontend`. Backend regressions cover search
 scope, nullable demographics, branch restrictions, data minimization and the
 existing patient CRM integration suite. Database-required Jest runs must use the
-isolated `SwasthOS_test` database, not the development database `SwasthOS`.
+isolated `medios_test` database, not the development database `medios`.
 
 Local end-to-end checks include registration, duplicate-phone rejection, full-name/
 phone/ID search, optional-field clearing, medical edits and persisted reload,
