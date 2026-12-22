@@ -33,6 +33,7 @@
     "demo:seed": "node --env-file=.env scripts/seed-checkpoint-demo.mjs",
     "demo:check": "node --env-file=.env scripts/seed-checkpoint-demo.mjs --check",
     "setup:hosted": "node --require ts-node/register/transpile-only scripts/setup-hosted-demo.ts",
+    "demo:hosted": "node --require ts-node/register/transpile-only scripts/seed-hosted-checkpoint.mjs",
     "test:demo": "node --test scripts/demo/checkpoint-fixture.test.mjs",
     "prisma:studio": "prisma studio"
   },
