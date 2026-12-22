@@ -7,7 +7,7 @@ import {
 import { databaseNameFromUrl } from '../../../test/support/database-url.util';
 import { isTestDatabaseRequired } from '../database-integration-test.util';
 
-const DEV_DATABASE_BLOCKLIST = new Set(['medios']);
+const DEV_DATABASE_BLOCKLIST = new Set(['SwasthOS']);
 
 export class TenantTestDatabaseConfigError extends Error {
   constructor(message: string) {
@@ -74,7 +74,7 @@ function redactEvidence(
 }
 
 /**
- * Connects only when TENANT_TEST_DATABASE_URL points at the isolated `medios_test` database
+ * Connects only when TENANT_TEST_DATABASE_URL points at the isolated `SwasthOS_test` database
  * and PostgreSQL reports the same active database name.
  *
  * Does not read DATABASE_URL or `.env`. Does not rewrite connection URLs.

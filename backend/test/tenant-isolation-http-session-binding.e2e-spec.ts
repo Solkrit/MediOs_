@@ -68,7 +68,7 @@ describe('Access token session binding (HTTP e2e)', () => {
     if (!ctx.dbReady || !ctx.app || !ctx.world) {
       if (isTestDatabaseRequired()) {
         throw new Error(
-          'Isolated medios_test database is required for session binding HTTP e2e.',
+          'Isolated SwasthOS_test database is required for session binding HTTP e2e.',
         );
       }
       return;

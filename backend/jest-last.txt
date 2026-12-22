@@ -6,7 +6,7 @@ At C:\Program Files\nodejs\npm.ps1:29 char:3
     + FullyQualifiedErrorId : NativeCommandError
  
 
-> medios-backend@0.0.1 test
+> SwasthOS-backend@0.0.1 test
 > jest --passWithNoTests
 
 [Nest] 43224  - 08/10/2026, 3:52:11 pm     LOG [AppointmentReminderSchedulerTask] {"event":"appointment_reminder_scheduled","appointmentId":"77ce13f5-3c47-41c4-8233-91231ec27a49","hospitalId":"3d4598ff-5dc4-46a1-a52c-629f46e1d318","eventType":"appointment.reminder.48h","offsetHours":48}
@@ -63,10 +63,10 @@ https://jestjs.io/docs/api#testname-fn-timeout."
 https://jestjs.io/docs/api#testname-fn-timeout."
 
           at itWithDb 
-(roles/C:/Users/sarit/Desktop/MediOS/medios-backend/src/roles/roles.rbac.integration.spec.ts:185:5)
-          at roles/C:/Users/sarit/Desktop/MediOS/medios-backend/src/roles/roles.rbac.integration.spec.ts:489:3
+(roles/C:/Users/sarit/Desktop/SwasthOS/SwasthOS-backend/src/roles/roles.rbac.integration.spec.ts:185:5)
+          at roles/C:/Users/sarit/Desktop/SwasthOS/SwasthOS-backend/src/roles/roles.rbac.integration.spec.ts:489:3
           at Object.<anonymous> 
-(roles/C:/Users/sarit/Desktop/MediOS/medios-backend/src/roles/roles.rbac.integration.spec.ts:23:1)
+(roles/C:/Users/sarit/Desktop/SwasthOS/SwasthOS-backend/src/roles/roles.rbac.integration.spec.ts:23:1)
 
 [Nest] 64768  - 08/10/2026, 3:52:19 pm     LOG [DepartmentBillingJobHandler] {"event":"department_billing_completed","jobId":"cda16197-a86e-4943-8ea3-65e6abbe645d","hospitalId":"7386bed4-1420-4563-b58d-80b5c49c83e9","outboxId":"991fa760-af78-46e3-8dfb-243f8694ea2d","outcome":"created","durationMs":78}
 [Nest] 69968  - 08/10/2026, 3:52:19 pm     LOG [NotificationDispatchJobHandler] {"event":"notification_persisted_from_outbox","jobId":"4f5c395c-c907-4fe0-a781-94229e20cf32","workerId":"worker-h4-pipeline","outboxId":"55a7f357-6ba5-438a-9e9c-7503f7254061","notificationId":"403cf983-dbd5-422e-b020-6844a046c69c","hospitalId":"b5cd67ee-81f8-4f6a-a03a-ec54507b4ca7","branchId":"337d1cd9-e36f-4f35-ad64-422f5e1c8399","eventType":"appointment.booked","entityType":"Appointment","entityId":"5335aa6c-d182-4b03-b76a-a20e6d656933"}
@@ -77,27 +77,27 @@ https://jestjs.io/docs/api#testname-fn-timeout."
 [Nest] 68464  - 08/10/2026, 3:52:20 pm     LOG [NotificationDispatchJobHandler] {"event":"notification_policy_skipped","reason":"PATIENT_WHATSAPP_OPTED_OUT","jobId":"a2ebaacc-5224-4636-9ad0-749549ef80ee","notificationId":"c512baaa-5735-419d-b474-39d5416a895f","hospitalId":"eb13a60c-02cf-4b22-8ccd-4e22a5f5644e","category":"appointment.booked"}
 [Nest] 68464  - 08/10/2026, 3:52:20 pm     LOG [NotificationDispatchJobHandler] {"event":"notification_channel_dispatch_skipped","reason":"dispatched","jobId":"bb7d4350-b049-434c-95c6-daf1f071d167","notificationId":"3d1438f6-823c-4865-b591-4d74f1ef0833","hospitalId":"6422285c-203f-46ec-be97-3497931eba6c"}
 [Nest] 37636  - 08/10/2026, 3:52:20 pm     LOG [PatientWinbackHandler] {"event":"patient_winback_completed","jobId":"ad9a62ab-dfbd-46f7-9b6b-63a75156615a","workerId":"w-wb","campaignId":"01b6ebe6-e931-4595-a40a-ab3e1ea517a2","hospitalId":"9753798f-0064-47c5-af04-8a8c8e51c7f7","enqueuedCount":1}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_disabled","scheduler":"medios-job-scheduler-tick"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":false,"outcome":"skipped"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":2,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm    WARN [JobSchedulerService] {"event":"scheduler_task_failed","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","task":"failing-task","message":"task failed"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":3,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":1,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm    WARN [JobSchedulerService] {"event":"scheduler_task_skipped","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","task":"scheduler-test-noop","reason":"missing_test_hospital_scope"}
-[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":0,"durationMs":1,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":38,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":117,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T19:01Z","leaderAcquired":false,"outcome":"skipped"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm    WARN [JobSchedulerService] {"event":"scheduler_task_failed","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","task":"bad-enqueue-task","message":"\nInvalid `prisma.job.create()` invocation:\n\n\nForeign key constraint violated on the constraint: `Job_hospitalId_fkey`"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","leaderAcquired":true,"tasksRun":0,"durationMs":44,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm    WARN [JobSchedulerService] {"event":"scheduler_task_failed","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","task":"bad-enqueue-task","message":"\nInvalid `prisma.job.create()` invocation:\n\n\nForeign key constraint violated on the constraint: `Job_hospitalId_fkey`"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","leaderAcquired":true,"tasksRun":1,"durationMs":60,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_started","scheduler":"medios-job-scheduler-tick","intervalMs":60000,"taskCount":1}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T21:30Z","leaderAcquired":true,"tasksRun":1,"durationMs":13,"outcome":"completed"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_started","scheduler":"medios-job-scheduler-tick","intervalMs":60000,"taskCount":0}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"medios-job-scheduler-tick","windowKey":"2026-10-04T22:00Z","leaderAcquired":true,"tasksRun":0,"durationMs":8,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_disabled","scheduler":"SwasthOS-job-scheduler-tick"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":false,"outcome":"skipped"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":2,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm    WARN [JobSchedulerService] {"event":"scheduler_task_failed","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","task":"failing-task","message":"task failed"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":3,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":1,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm    WARN [JobSchedulerService] {"event":"scheduler_task_skipped","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","task":"scheduler-test-noop","reason":"missing_test_hospital_scope"}
+[Nest] 64768  - 08/10/2026, 3:52:22 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":0,"durationMs":1,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":38,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T18:42Z","leaderAcquired":true,"tasksRun":1,"durationMs":117,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T19:01Z","leaderAcquired":false,"outcome":"skipped"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm    WARN [JobSchedulerService] {"event":"scheduler_task_failed","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","task":"bad-enqueue-task","message":"\nInvalid `prisma.job.create()` invocation:\n\n\nForeign key constraint violated on the constraint: `Job_hospitalId_fkey`"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","leaderAcquired":true,"tasksRun":0,"durationMs":44,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm    WARN [JobSchedulerService] {"event":"scheduler_task_failed","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","task":"bad-enqueue-task","message":"\nInvalid `prisma.job.create()` invocation:\n\n\nForeign key constraint violated on the constraint: `Job_hospitalId_fkey`"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T20:15Z","leaderAcquired":true,"tasksRun":1,"durationMs":60,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_started","scheduler":"SwasthOS-job-scheduler-tick","intervalMs":60000,"taskCount":1}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T21:30Z","leaderAcquired":true,"tasksRun":1,"durationMs":13,"outcome":"completed"}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_started","scheduler":"SwasthOS-job-scheduler-tick","intervalMs":60000,"taskCount":0}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_tick","scheduler":"SwasthOS-job-scheduler-tick","windowKey":"2026-10-04T22:00Z","leaderAcquired":true,"tasksRun":0,"durationMs":8,"outcome":"completed"}
 [Nest] 64768  - 08/10/2026, 3:52:23 pm    WARN [JobSchedulerService] {"event":"scheduler_test_noop_skipped","reason":"JOB_SCHEDULER_TEST_HOSPITAL_ID is not set"}
-[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_started","scheduler":"medios-job-scheduler-tick","intervalMs":60000,"taskCount":0}
+[Nest] 64768  - 08/10/2026, 3:52:23 pm     LOG [JobSchedulerService] {"event":"scheduler_started","scheduler":"SwasthOS-job-scheduler-tick","intervalMs":60000,"taskCount":0}
 [Nest] 42220  - 08/10/2026, 3:52:23 pm     LOG [NotificationDispatchJobHandler] {"event":"notification_persisted_from_outbox","jobId":"97ec5e6a-c4ce-4059-b69e-5d1fddcb0a31","workerId":"test-worker","outboxId":"dda36be3-81fe-4e02-a9cf-7780066a3c59","notificationId":"543a5610-d707-40d0-afb6-a355c69ec650","hospitalId":"3aaab31e-883d-4b33-bff5-2c88a83d6699","branchId":"86837c0d-3bcc-41b1-a867-1ecf6554635f","eventType":"emergency.visit.escalated","entityType":"TriageRecord","entityId":"8069e0e9-671d-486e-8cd7-ac522a1cdf0b"}
 [Nest] 42220  - 08/10/2026, 3:52:23 pm     LOG [NotificationDispatchJobHandler] {"event":"notification_channel_dispatch_deferred","reason":"channel_unrouted","jobId":"97ec5e6a-c4ce-4059-b69e-5d1fddcb0a31","notificationId":"543a5610-d707-40d0-afb6-a355c69ec650","hospitalId":"3aaab31e-883d-4b33-bff5-2c88a83d6699"}
 [Nest] 42220  - 08/10/2026, 3:52:23 pm     LOG [NotificationDispatchJobHandler] {"event":"notification_channel_dispatch_deferred","reason":"channel_unrouted","jobId":"97ec5e6a-c4ce-4059-b69e-5d1fddcb0a31","notificationId":"543a5610-d707-40d0-afb6-a355c69ec650","hospitalId":"3aaab31e-883d-4b33-bff5-2c88a83d6699"}
@@ -182,10 +182,10 @@ https://jestjs.io/docs/api#testname-fn-timeout."
 https://jestjs.io/docs/api#testname-fn-timeout."
 
           at itWithDb 
-(roles/C:/Users/sarit/Desktop/MediOS/medios-backend/src/roles/roles.rbac.integration.spec.ts:185:5)
-          at roles/C:/Users/sarit/Desktop/MediOS/medios-backend/src/roles/roles.rbac.integration.spec.ts:489:3
+(roles/C:/Users/sarit/Desktop/SwasthOS/SwasthOS-backend/src/roles/roles.rbac.integration.spec.ts:185:5)
+          at roles/C:/Users/sarit/Desktop/SwasthOS/SwasthOS-backend/src/roles/roles.rbac.integration.spec.ts:489:3
           at Object.<anonymous> 
-(roles/C:/Users/sarit/Desktop/MediOS/medios-backend/src/roles/roles.rbac.integration.spec.ts:23:1)
+(roles/C:/Users/sarit/Desktop/SwasthOS/SwasthOS-backend/src/roles/roles.rbac.integration.spec.ts:23:1)
 
 
 Test Suites: 1 failed, 176 passed, 177 total

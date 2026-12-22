@@ -23,20 +23,20 @@ const options = {
 
 test('demo seed is restricted to the named local database and disabled in production', () => {
   assert.equal(
-    assertLocalDemoTarget('postgresql://user:password@127.0.0.1:5433/medios', {
+    assertLocalDemoTarget('postgresql://user:password@127.0.0.1:5433/SwasthOS', {
       nodeEnv: 'development',
     }).database,
-    'medios',
+    'SwasthOS',
   );
   for (const url of [
-    'postgresql://user:password@example.com:5433/medios',
-    'postgresql://user:password@localhost:5432/medios',
+    'postgresql://user:password@example.com:5433/SwasthOS',
+    'postgresql://user:password@localhost:5432/SwasthOS',
     'postgresql://user:password@localhost:5433/production',
-    'postgresql://user:password@localhost:5433/medios_test',
+    'postgresql://user:password@localhost:5433/SwasthOS_test',
   ])
     assert.throws(() => assertLocalDemoTarget(url));
   assert.throws(() =>
-    assertLocalDemoTarget('postgresql://localhost:5433/medios', {
+    assertLocalDemoTarget('postgresql://localhost:5433/SwasthOS', {
       nodeEnv: 'production',
     }),
   );

@@ -98,7 +98,7 @@ describe('Clinical attachments (integration)', () => {
 
   beforeAll(async () => {
     storageRoot = await mkdtemp(
-      path.join(os.tmpdir(), 'medios-clinical-integ-'),
+      path.join(os.tmpdir(), 'SwasthOS-clinical-integ-'),
     );
     process.env.CLINICAL_STORAGE_LOCAL_ROOT = storageRoot;
     process.env.CLINICAL_STORAGE_MAX_FILE_SIZE_BYTES = String(1024 * 1024);

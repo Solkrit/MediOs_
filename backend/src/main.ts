@@ -41,7 +41,7 @@ async function bootstrap() {
   await app.listen(port);
 
   const logger = new Logger('Bootstrap');
-  logger.log(`Medios API running on http://localhost:${port}`);
+  logger.log(`SwasthOS API running on http://localhost:${port}`);
 }
 
 void bootstrap();

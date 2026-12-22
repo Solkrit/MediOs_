@@ -6,7 +6,7 @@ import { DEFAULT_ROLE_TEMPLATES } from '../roles/role-templates';
 
 export const HOSTED_DEMO = {
   code: 'DEMO',
-  name: 'MediOS Demo Hospital',
+  name: 'SwasthOS Demo Hospital',
   adminEmail: 'admin@test.com',
   adminName: 'Demo Admin',
 } as const;
@@ -115,7 +115,7 @@ export async function initializeHostedDemo(
   tx: Prisma.TransactionClient,
   passwordHash: string,
 ) {
-  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('medios-hosted-demo-bootstrap-v1'))`;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('SwasthOS-hosted-demo-bootstrap-v1'))`;
   const existing = await inspectHostedDemo(tx);
   if (existing) {
     if (!existing.adminReady || !existing.demoFeaturesReady) {

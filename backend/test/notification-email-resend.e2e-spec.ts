@@ -297,7 +297,7 @@ describe('POST /notifications/:id/resend-email (HTTP e2e)', () => {
       if (!dbEvidence?.isolated) {
         pending(
           dbEvidence?.reason ??
-            'HTTP integration writes require isolated medios_test database',
+            'HTTP integration writes require isolated SwasthOS_test database',
         );
         return;
       }
@@ -311,8 +311,8 @@ describe('POST /notifications/:id/resend-email (HTTP e2e)', () => {
       pending(dbEvidence?.reason ?? 'isolated database not verified');
       return;
     }
-    expect(dbEvidence.activeDatabaseName).toBe('medios_test');
-    expect(dbEvidence.configuredDatabaseName).toBe('medios_test');
+    expect(dbEvidence.activeDatabaseName).toBe('SwasthOS_test');
+    expect(dbEvidence.configuredDatabaseName).toBe('SwasthOS_test');
   });
 
   itWithIsolatedDb('rejects unauthenticated requests with 401', async () => {

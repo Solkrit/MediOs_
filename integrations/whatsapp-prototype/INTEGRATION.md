@@ -44,4 +44,4 @@ Connect reminders, lab notifications, prescriptions and guided booking to existi
 - Durable rate limiting, retention policy, audit export and production monitoring.
 - Indexed/bounded delivery-reconciliation processing before large workloads; the initial worker reconciles stored receipts each cycle.
 
-Only the messaging slice is implemented. Templates, broadcasts, booking automation and other MediOS domain modules remain pending. No real patient data, external credentials or live sends were used during this work.
+Only the messaging slice is implemented. Templates, broadcasts, booking automation and other SwasthOS domain modules remain pending. No real patient data, external credentials or live sends were used during this work.

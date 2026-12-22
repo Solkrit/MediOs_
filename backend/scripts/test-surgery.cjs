@@ -544,7 +544,7 @@ async function main() {
       roleId: limitedRole.id,
       name: 'Limited Surg User',
       email: `no-srg-${uniqueSuffix}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const limitedLogin = await request('POST', '/auth/login', {

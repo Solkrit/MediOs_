@@ -20,7 +20,7 @@ const TemplatePreview = ({ body = "", category, values }) => {
             M
           </span>
           <div>
-            <strong>MediOS Chat</strong>
+            <strong>SwasthOS Chat</strong>
             <small>WhatsApp Business API</small>
           </div>
         </div>

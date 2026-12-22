@@ -97,7 +97,7 @@ async function setupOtherHospital(prisma, adminUserId) {
       roleId: role.id,
       name: 'Sec Hospital Admin',
       email: `sec-admin-${uniqueSuffix}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const patient = await prisma.patient.create({
@@ -331,7 +331,7 @@ async function main() {
   await ensureAdminPhase1Permissions(prisma, login.body.user.roleId);
 
   const wrongHospitalLogin = await request('POST', '/auth/login', {
-    body: loginBody('admin@test.com', 'MediOS@12345', 'NONEXISTENT-HOSPITAL'),
+    body: loginBody('admin@test.com', 'SwasthOS@12345', 'NONEXISTENT-HOSPITAL'),
   });
   if (wrongHospitalLogin.status === 401) {
     pass('38 login scoped by hospital code', '401');
@@ -347,12 +347,12 @@ async function main() {
 
   const other = await setupOtherHospital(prisma, adminUserId);
   const otherLogin = await request('POST', '/auth/login', {
-    body: loginBody(other.user.email, 'MediOS@12345', other.hospital.code),
+    body: loginBody(other.user.email, 'SwasthOS@12345', other.hospital.code),
   });
   const otherToken = otherLogin.body?.accessToken;
 
   const crossHospitalLogin = await request('POST', '/auth/login', {
-    body: loginBody('admin@test.com', 'MediOS@12345', other.hospital.code),
+    body: loginBody('admin@test.com', 'SwasthOS@12345', other.hospital.code),
   });
   if (crossHospitalLogin.status === 401) {
     pass('39 login rejects email in wrong hospital', '401');
@@ -389,7 +389,7 @@ async function main() {
       roleId: limitedRole.id,
       name: 'Limited User',
       email: `no-sec-${uniqueSuffix}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const limitedLogin = await request('POST', '/auth/login', {
@@ -493,7 +493,7 @@ async function main() {
       roleId: receptionistRole.id,
       name: 'Reception Test',
       email: `reception-${uniqueSuffix}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const receptionistLogin = await request('POST', '/auth/login', {

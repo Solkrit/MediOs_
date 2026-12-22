@@ -13,7 +13,7 @@ import { createTenantIsolationHttpContext } from './support/tenant-isolation-htt
 import { ReportExportFormat, ReportExportType } from '../src/reports/dto/report-export.dto';
 import { ClinicalEncounterStatus } from '@prisma/client';
 
-describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
+describe('Tenant isolation ï¿½ RBAC negative & HTTP gaps (e2e)', () => {
   const ctx = createTenantIsolationHttpContext();
   let app: INestApplication<App>;
   let world: TenantIsolationWorld;
@@ -38,7 +38,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     if (!ctx.dbReady || !ctx.app || !ctx.world) {
       if (isTestDatabaseRequired()) {
         throw new Error(
-          'Isolated medios_test database is required for tenant isolation HTTP RBAC e2e.',
+          'Isolated SwasthOS_test database is required for tenant isolation HTTP RBAC e2e.',
         );
       }
       return;
@@ -49,7 +49,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     const dbName = await ctx.prisma!.$queryRaw<{ current_database: string }[]>`
       SELECT current_database()
     `;
-    expect(dbName[0]?.current_database).toBe('medios_test');
+    expect(dbName[0]?.current_database).toBe('SwasthOS_test');
   });
 
   afterAll(() => ctx.close());
@@ -72,7 +72,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     expect(body.message).toMatch(/Insufficient permissions/i);
   };
 
-  describe('A. RBAC — patient management', () => {
+  describe('A. RBAC ï¿½ patient management', () => {
     itHttp('staff without permissions cannot list patients', async () => {
       const res = await request(app.getHttpServer())
         .get('/patients')
@@ -115,7 +115,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     });
   });
 
-  describe('B. RBAC — appointments and OPD', () => {
+  describe('B. RBAC ï¿½ appointments and OPD', () => {
     itHttp('staff without permissions cannot read appointments', async () => {
       const res = await request(app.getHttpServer())
         .get(`/appointments/${world.appointmentA1Id}`)
@@ -164,7 +164,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     });
   });
 
-  describe('C. RBAC — clinical records', () => {
+  describe('C. RBAC ï¿½ clinical records', () => {
     itHttp('staff without permissions cannot read encounter', async () => {
       const res = await request(app.getHttpServer())
         .get(`/clinical/encounters/${world.encounterAId}`)
@@ -185,7 +185,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     });
   });
 
-  describe('D. RBAC — billing and payments', () => {
+  describe('D. RBAC ï¿½ billing and payments', () => {
     itHttp('staff without permissions cannot read invoice', async () => {
       const res = await request(app.getHttpServer())
         .get(`/invoices/${world.invoiceAId}`)
@@ -202,7 +202,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     });
   });
 
-  describe('E. RBAC — IPD and surgery', () => {
+  describe('E. RBAC ï¿½ IPD and surgery', () => {
     itHttp('staff without permissions cannot read IPD admission', async () => {
       const res = await request(app.getHttpServer())
         .get(`/ipd/admissions/${world.ipdAdmissionAId}`)
@@ -218,7 +218,7 @@ describe('Tenant isolation — RBAC negative & HTTP gaps (e2e)', () => {
     });
   });
 
-  describe('F. RBAC — reports, audit, users, notifications', () => {
+  describe('F. RBAC ï¿½ reports, audit, users, notifications', () => {
     itHttp('staff without permissions cannot access audit list', async () => {
       const res = await request(app.getHttpServer())
         .get('/audit-logs')

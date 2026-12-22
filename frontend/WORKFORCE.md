@@ -71,7 +71,7 @@ move them. Staff login status and resource activation are separate settings.
 
 Frontend regression tests cover scoped routes, staff choices, time conversion,
 safe edit payloads, date ranges and link/cancel/remove API contracts. Backend tests
-use isolated `medios_test` for scope, uniqueness, roster, leave and booking policy.
+use isolated `SwasthOS_test` for scope, uniqueness, roster, leave and booking policy.
 Local API smoke checks prove that a linked roster blocks out-of-shift booking,
 active leave blocks overlapping booking, and cancellation restores availability.
 Browser checks cover saved roster edits, leave creation/edit/cancellation and

@@ -116,7 +116,7 @@ describe('ABDM HFR staged registration guard', () => {
           hfrId: 'IN3410000261',
           hipId: null,
           hfrStatus: AbdmRegistrationStatus.REGISTERED,
-          hfrFacilityName: 'MediOS Demo Hospital',
+          hfrFacilityName: 'SwasthOS Demo Hospital',
           hfrFacilityStatus: 'Approved',
           hfrVerifiedAt: new Date(),
           lastSyncedAt: new Date(),
@@ -128,7 +128,7 @@ describe('ABDM HFR staged registration guard', () => {
         facilities: [
           {
             facilityId: 'IN3410000261',
-            facilityName: 'MediOS Demo Hospital',
+            facilityName: 'SwasthOS Demo Hospital',
             facilityStatus: 'Approved',
           },
         ],

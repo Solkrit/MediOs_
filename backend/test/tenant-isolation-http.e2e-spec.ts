@@ -38,7 +38,7 @@ describe('Tenant isolation (HTTP e2e)', () => {
     if (!ctx.dbReady || !ctx.app || !ctx.world) {
       if (isTestDatabaseRequired()) {
         throw new Error(
-          'Isolated medios_test database is required for tenant isolation HTTP e2e.',
+          'Isolated SwasthOS_test database is required for tenant isolation HTTP e2e.',
         );
       }
       return;

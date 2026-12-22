@@ -99,7 +99,7 @@ describe('Patient privacy (DPDP foundation) integration', () => {
 
     process.env.CLINICAL_STORAGE_LOCAL_ROOT =
       process.env.CLINICAL_STORAGE_LOCAL_ROOT ??
-      mkdtempSync(join(tmpdir(), 'medios-clinical-test-'));
+      mkdtempSync(join(tmpdir(), 'SwasthOS-clinical-test-'));
 
     const audit = new AuditService(prisma as never);
     const blob = new LocalClinicalBlobStorageAdapter();

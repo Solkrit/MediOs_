@@ -10,7 +10,7 @@ describe('LocalClinicalBlobStorageAdapter', () => {
   const originalRoot = process.env.CLINICAL_STORAGE_LOCAL_ROOT;
 
   beforeEach(async () => {
-    tempRoot = await mkdtemp(path.join(os.tmpdir(), 'medios-clinical-storage-'));
+    tempRoot = await mkdtemp(path.join(os.tmpdir(), 'SwasthOS-clinical-storage-'));
     process.env.CLINICAL_STORAGE_LOCAL_ROOT = tempRoot;
     adapter = new LocalClinicalBlobStorageAdapter();
   });

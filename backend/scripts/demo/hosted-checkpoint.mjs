@@ -7,7 +7,7 @@ import {
 export async function seedHostedCheckpoint(tx, { day, passwordHash, checkOnly = false, now = new Date() }) {
   if (!checkOnly) await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('hosted-checkpoint-demo-v1'))`;
   const hospital = await tx.hospital.findUnique({ where: { code: 'DEMO' } });
-  if (!hospital || hospital.name !== 'MediOS Demo Hospital') throw new Error('The existing MediOS Demo Hospital (DEMO) is required. No hospital settings were changed.');
+  if (!hospital || hospital.name !== 'SwasthOS Demo Hospital') throw new Error('The existing SwasthOS Demo Hospital (DEMO) is required. No hospital settings were changed.');
   const roles = Object.fromEntries((await tx.role.findMany({ where: { hospitalId: hospital.id } })).map(role => [role.name, role.id]));
   const plan = await tx.hospitalPlan.findFirst({
     where: { hospitalId: hospital.id, isActive: true, startsAt: { lte: now }, OR: [{ endsAt: null }, { endsAt: { gt: now } }], plan: { isActive: true } },

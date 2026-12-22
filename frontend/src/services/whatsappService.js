@@ -18,7 +18,7 @@ import {
   BROADCAST_SEGMENTS,
 } from "./whatsappMockData";
 
-const STORAGE_KEY = "medios_whatsapp_state_v1";
+const STORAGE_KEY = "SwasthOS_whatsapp_state_v1";
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -134,19 +134,19 @@ const persist = (path, value) => {
 };
 
 let state = {
-  conversations: getPersisted("medios_whatsapp_conversations", CONVERSATIONS),
-  templates: getPersisted("medios_whatsapp_templates_v2", TEMPLATES),
-  broadcasts: getPersisted("medios_whatsapp_broadcasts", INITIAL_BROADCASTS),
+  conversations: getPersisted("SwasthOS_whatsapp_conversations", CONVERSATIONS),
+  templates: getPersisted("SwasthOS_whatsapp_templates_v2", TEMPLATES),
+  broadcasts: getPersisted("SwasthOS_whatsapp_broadcasts", INITIAL_BROADCASTS),
 };
 
 const saveConversations = () =>
-  persist("medios_whatsapp_conversations", state.conversations);
+  persist("SwasthOS_whatsapp_conversations", state.conversations);
 
 const saveTemplates = () =>
-  persist("medios_whatsapp_templates_v2", state.templates);
+  persist("SwasthOS_whatsapp_templates_v2", state.templates);
 
 const saveBroadcasts = () =>
-  persist("medios_whatsapp_broadcasts", state.broadcasts);
+  persist("SwasthOS_whatsapp_broadcasts", state.broadcasts);
 
 const whatsappService = {
   getStaff: async () => {

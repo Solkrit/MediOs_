@@ -6,7 +6,7 @@ const DashboardPage = () => {
       <h1>Dashboard</h1>
 
       <p>
-        Welcome to the MediOS Staff Console.
+        Welcome to the SwasthOS Staff Console.
       </p>
 
       <div className="stats-grid">

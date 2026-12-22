@@ -61,7 +61,7 @@ Use fictional records only. Changes persist in the selected database. Do not rep
 ## Verification
 
 - Frontend tests cover existing auth/staff/patient/scheduling/workforce flows plus operation payloads, blank-vital handling, bed choices and API contracts.
-- Focused backend tests use the isolated `medios_test` database and cover permissions/scope, persistence and bed/admission concurrency. Do not point integration tests at the demo database.
+- Focused backend tests use the isolated `SwasthOS_test` database and cover permissions/scope, persistence and bed/admission concurrency. Do not point integration tests at the demo database.
 - Real local HTTP verification exercised allocation, transfer, discharge, history, maintenance, emergency triage/treatment/discharge and attendance duplicate rejection. The temporary attendance account was deactivated afterward.
 - Browser verification exercised admission with a selected patient/bed, transfer, reload persistence, bed history, emergency registration and triage, and the attendance list/clock-in confirmation. Personal clock actions were verified through the real API using a separate test account so Demo Admin remains available for a live clock-in demonstration.
 

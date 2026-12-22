@@ -11,13 +11,13 @@ const { SendWorker } = require('../dist/worker');
 
 const secret = 'test-only-secret-that-is-at-least-32-characters';
 process.env.JWT_SECRET = secret;
-process.env.JWT_ISSUER = 'test-medios';
+process.env.JWT_ISSUER = 'test-SwasthOS';
 process.env.JWT_AUDIENCE = 'test-api';
 const identity = { sub: 'staff-a', hospitalId: 'hospital-a', branchId: 'branch-a', permissions: ['whatsapp.inbox.view'] };
 function context(claims, permission = 'whatsapp.inbox.view') {
   const handler = () => {};
   if (permission) Reflect.defineMetadata('permission', permission, handler);
-  const token = sign(claims, secret, { issuer: 'test-medios', audience: 'test-api', expiresIn: '1m' });
+  const token = sign(claims, secret, { issuer: 'test-SwasthOS', audience: 'test-api', expiresIn: '1m' });
   const request = { headers: { authorization: `Bearer ${token}` } };
   return { getHandler: () => handler, switchToHttp: () => ({ getRequest: () => request }) };
 }

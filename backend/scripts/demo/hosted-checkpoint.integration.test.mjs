@@ -11,7 +11,7 @@ const { initializeHostedDemo } = createRequire(import.meta.url)('../../src/seed/
 test('hosted checkpoint preserves the demo admin and live edits, seeds all six areas, and leaves presenter clock-in unused',
   { skip: process.env.REQUIRE_TEST_DATABASE !== 'true', timeout: 60000 }, async () => {
     const target = assertLocalDemoTarget(process.env.DATABASE_URL, { allowTest: true, nodeEnv: 'test' });
-    assert.equal(target.database, 'medios_test');
+    assert.equal(target.database, 'SwasthOS_test');
     const prisma = new PrismaClient();
     const rollback = new Error('Intentional test rollback');
     const hash = await bcrypt.hash('isolated-hosted-demo-password', 12);

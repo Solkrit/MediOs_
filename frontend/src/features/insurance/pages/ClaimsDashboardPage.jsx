@@ -329,7 +329,7 @@ const ClaimsDashboardPage = () => {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "medios-insurance-claims.csv";
+    link.download = "SwasthOS-insurance-claims.csv";
     link.click();
 
     URL.revokeObjectURL(url);

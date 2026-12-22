@@ -22,7 +22,7 @@ describe('Health (e2e)', () => {
       .expect(200)
       .expect((response) => {
         expect(response.body).toEqual({
-          name: 'medios-backend',
+          name: 'SwasthOS-backend',
           status: 'ok',
         });
       });
@@ -34,7 +34,7 @@ describe('Health (e2e)', () => {
       .expect(200)
       .expect((response) => {
         expect(response.body.status).toBe('ok');
-        expect(response.body.service).toBe('medios-backend');
+        expect(response.body.service).toBe('SwasthOS-backend');
         expect(['up', 'down']).toContain(response.body.database);
       });
   });

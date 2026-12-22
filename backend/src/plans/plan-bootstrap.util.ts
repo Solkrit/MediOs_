@@ -102,13 +102,13 @@ export async function bootstrapPlanCatalogue(
     where: { code: PLAN_CODES.PRO },
     update: {
       name: 'Pro',
-      description: 'All MediOS modules including portal, surgery, and ABDM',
+      description: 'All SwasthOS modules including portal, surgery, and ABDM',
       isActive: true,
     },
     create: {
       code: PLAN_CODES.PRO,
       name: 'Pro',
-      description: 'All MediOS modules including portal, surgery, and ABDM',
+      description: 'All SwasthOS modules including portal, surgery, and ABDM',
       isActive: true,
     },
   });

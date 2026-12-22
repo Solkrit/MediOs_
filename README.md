@@ -1,9 +1,9 @@
-# MediOS
+# SwasthOS
 
 Hospital operating system with separate frontend and backend applications in one repository.
 
 ```text
-MediOS/
+SwasthOS/
   frontend/          React + Vite app, assets and frontend environment files
     src/
     public/

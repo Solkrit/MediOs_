@@ -5,7 +5,7 @@ import { landingPath, requiredPermission } from "../src/routes/staffPermissions.
 
 // Import the actual service with a test API URL; no browser/test dependencies needed.
 async function setup(handler, saved = null, { healthHandler } = {}) {
-  const storage = new Map(saved ? [["medios_staff_session_v1", JSON.stringify(saved)]] : []);
+  const storage = new Map(saved ? [["SwasthOS_staff_session_v1", JSON.stringify(saved)]] : []);
   globalThis.sessionStorage = { getItem: key => storage.get(key) ?? null, setItem: (key,value) => storage.set(key,value), removeItem: key => storage.delete(key) };
   globalThis.fetch = async (url, options) => {
     const path = new URL(url).pathname;

@@ -250,7 +250,7 @@ export type TenantIsolationContext = {
 };
 
 const TENANT_DB_SKIP_MESSAGE =
-  'Tenant-isolation tests skipped: set TENANT_TEST_DATABASE_URL to a PostgreSQL URL whose database name is medios_test.';
+  'Tenant-isolation tests skipped: set TENANT_TEST_DATABASE_URL to a PostgreSQL URL whose database name is SwasthOS_test.';
 
 export function createTenantIsolationContext(): TenantIsolationContext {
   let handle: Awaited<ReturnType<typeof connectIsolatedTenantDatabase>> = null;
@@ -267,7 +267,7 @@ export function createTenantIsolationContext(): TenantIsolationContext {
     activeDatabaseName: null,
     connect: async () => {
       try {
-        storageRoot = await mkdtemp(path.join(os.tmpdir(), 'medios-tenant-iso-'));
+        storageRoot = await mkdtemp(path.join(os.tmpdir(), 'SwasthOS-tenant-iso-'));
         process.env.CLINICAL_STORAGE_LOCAL_ROOT = storageRoot;
         process.env.CLINICAL_STORAGE_MAX_FILE_SIZE_BYTES = String(512 * 1024);
       } catch {

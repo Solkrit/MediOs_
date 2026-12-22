@@ -1,5 +1,5 @@
 /* =========================================================
-   MEDIOS GLOBAL STYLES
+   SwasthOS GLOBAL STYLES
    Color palette:
    Ivory      #F5F3ED
    Soft White #FAF9F5
@@ -11390,8 +11390,8 @@ a {
 }
 
 /* =========================================================
-   MEDIOS LOGIN PAGE
-   Uses the existing MediOS design palette and Urbanist font.
+   SwasthOS LOGIN PAGE
+   Uses the existing SwasthOS design palette and Urbanist font.
    ========================================================= */
 
 .auth-page {
@@ -12054,7 +12054,7 @@ a {
 }
 
 /* =========================================
-   MEDIOS SIGN-UP PAGE
+   SwasthOS SIGN-UP PAGE
    ========================================= */
 
 .signup-page {
@@ -12307,7 +12307,7 @@ a {
 }
 
 /* =====================================================
-   MEDIOS — INSURANCE & CLAIMS
+   SwasthOS — INSURANCE & CLAIMS
    Palette: deep teal, ivory, soft white, terracotta
    ===================================================== */
 
@@ -13444,7 +13444,7 @@ a {
 }
 
 /* =====================================================
-   MEDIOS — FOLLOW-UP MODULE
+   SwasthOS — FOLLOW-UP MODULE
    ===================================================== */
 
 .followup-page {
@@ -14396,9 +14396,9 @@ a {
 
 
 /* =========================================
-   MEDIOS REPORTS & ANALYTICS
+   SwasthOS REPORTS & ANALYTICS
    Selectors below match DrillDownReportsPage.jsx.
-   Existing MediOS colours are retained.
+   Existing SwasthOS colours are retained.
 ========================================= */
 
 .reports-page {
@@ -14843,7 +14843,7 @@ a {
 }
 
 /* =====================================================
-   MEDIOS LOGIN PAGE
+   SwasthOS LOGIN PAGE
    Minimal, personal and editorial layout
    ===================================================== */
 
@@ -15246,7 +15246,7 @@ a {
 }
 
 /* =====================================================
-   MEDIOS SIGNUP — MATCHING LOGIN DESIGN
+   SwasthOS SIGNUP — MATCHING LOGIN DESIGN
    ===================================================== */
 
 .signup-page-clean {

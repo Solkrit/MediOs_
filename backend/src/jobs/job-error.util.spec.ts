@@ -73,9 +73,9 @@ describe('job-error.util', () => {
 
     it('redacts database URLs from messages and stack', () => {
       const error = new Error(
-        'connect failed postgresql://user:secret@localhost:5432/medios',
+        'connect failed postgresql://user:secret@localhost:5432/SwasthOS',
       );
-      error.stack = `Error: connect failed postgresql://user:secret@localhost:5432/medios\n    at Object.<anonymous>`;
+      error.stack = `Error: connect failed postgresql://user:secret@localhost:5432/SwasthOS\n    at Object.<anonymous>`;
       const details = serializeJobErrorForLog(error);
 
       expect(details.message).not.toContain('secret');

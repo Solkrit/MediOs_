@@ -36,10 +36,10 @@ async function main() {
       code: 'DEMO',
     },
     update: {
-      name: 'MediOS Demo Hospital',
+      name: 'SwasthOS Demo Hospital',
     },
     create: {
-      name: 'MediOS Demo Hospital',
+      name: 'SwasthOS Demo Hospital',
       code: 'DEMO',
     },
   });

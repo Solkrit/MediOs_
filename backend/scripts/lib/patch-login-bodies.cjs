@@ -22,19 +22,19 @@ for (const file of files) {
   }
 
   content = content.replaceAll(
-    "body: { email: 'admin@test.com', password: 'MediOS@12345' }",
+    "body: { email: 'admin@test.com', password: 'SwasthOS@12345' }",
     "body: loginBody('admin@test.com')",
   );
   content = content.replaceAll(
-    "body: { email: other.user.email, password: 'MediOS@12345' }",
-    "body: loginBody(other.user.email, 'MediOS@12345', other.hospital.code)",
+    "body: { email: other.user.email, password: 'SwasthOS@12345' }",
+    "body: loginBody(other.user.email, 'SwasthOS@12345', other.hospital.code)",
   );
   content = content.replaceAll(
-    "body: { email: limitedUser.email, password: 'MediOS@12345' }",
+    "body: { email: limitedUser.email, password: 'SwasthOS@12345' }",
     "body: loginBody(limitedUser.email)",
   );
   content = content.replaceAll(
-    "body: { email: otherUser.email, password: 'MediOS@12345' }",
+    "body: { email: otherUser.email, password: 'SwasthOS@12345' }",
     "body: loginBody(otherUser.email)",
   );
 

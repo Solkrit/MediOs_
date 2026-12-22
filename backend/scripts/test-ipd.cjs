@@ -362,7 +362,7 @@ async function main() {
       roleId: limitedRole.id,
       name: 'Limited IPD User',
       email: `no-ipd-${runId}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const limitedLogin = await request('POST', '/auth/login', {

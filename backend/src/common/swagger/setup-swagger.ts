@@ -38,10 +38,10 @@ const API_TAGS = [
 
 export function setupSwagger(app: INestApplication): void {
   const config = new DocumentBuilder()
-    .setTitle('MediOS API')
+    .setTitle('SwasthOS API')
     .setDescription(
       [
-        'MediOS hospital operations REST API.',
+        'SwasthOS hospital operations REST API.',
         '',
         '**Staff authentication:** Obtain an access token from `POST /auth/login`.',
         'Staff JWTs are session-bound (`sid` claim must match an active `AuthSession` row).',

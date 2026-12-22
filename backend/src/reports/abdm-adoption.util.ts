@@ -108,7 +108,7 @@ export async function buildAbdmAdoptionSummary(
     branchId: input.branchId ?? null,
     dataScope: 'local_abdm_records_only',
     externalExchangeNote:
-      'Metrics reflect MediOS-local ABHA links and ABDM consent records only; external ABDM exchange/FHIR activity is not included.',
+      'Metrics reflect SwasthOS-local ABHA links and ABDM consent records only; external ABDM exchange/FHIR activity is not included.',
     patients: {
       activePatientCount,
       abhaLinkedCount,

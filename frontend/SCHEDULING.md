@@ -76,7 +76,7 @@ external integrations remain configured separately. WhatsApp is outside scope.
 Run `npm test` and `npm run build` in `frontend`. Scheduling tests cover timezone
 conversion, calendar bounds, month navigation, simultaneous/overnight events,
 safe patch payloads, branch resources and API error handling. Backend regression
-checks run against isolated `medios_test`, covering calendar overlap, branch
+checks run against isolated `SwasthOS_test`, covering calendar overlap, branch
 scope, booking rules, rosters/leave and terminal statuses.
 
 Local API/browser smoke checks cover resource creation, patient search, booking,

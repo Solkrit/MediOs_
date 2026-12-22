@@ -25,7 +25,7 @@ npm run setup:hosted -- --apply
 
 The setup creates:
 
-- Hospital **MediOS Demo Hospital**, code **DEMO**.
+- Hospital **SwasthOS Demo Hospital**, code **DEMO**.
 - **Main Branch**, code **MAIN**.
 - Default staff roles from the existing role templates and canonical permissions.
 - Active hospital-wide **ADMIN** account **admin@test.com**, with the password

@@ -13,7 +13,7 @@ describe('hosted demo target validation', () => {
 
   it.each([
     'not-a-url',
-    'postgresql://owner:private-password@localhost:5433/medios?sslmode=require',
+    'postgresql://owner:private-password@localhost:5433/SwasthOS?sslmode=require',
     valid.replace('.neon.tech/', '.neon.tech.example.com/'),
     valid.replace('?sslmode=require&channel_binding=require', ''),
     valid.replace('sslmode=require', 'sslmode=disable'),

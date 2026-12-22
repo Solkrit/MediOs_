@@ -1,6 +1,6 @@
 import { ApiError, requestJson } from "./apiService.js";
 import { waitForServerReady } from "./serverReadiness.js";
-const KEY = "medios_staff_session_v1";
+const KEY = "SwasthOS_staff_session_v1";
 let session = null, generation = 0, refreshFlight = null, restoreFlight = null;
 const listeners = new Set();
 const emit = user => listeners.forEach(listener => listener(user));

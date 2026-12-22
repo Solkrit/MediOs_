@@ -6,7 +6,7 @@ const VALID_FIELD_ENCRYPTION_KEY_HEX = 'b'.repeat(64);
 const BASE_PRODUCTION_ENV: Record<string, string | undefined> = {
   NODE_ENV: 'production',
   DATABASE_URL:
-    'postgresql://medios:medios@localhost:5433/medios?schema=public',
+    'postgresql://SwasthOS:SwasthOS@localhost:5433/SwasthOS?schema=public',
   JWT_SECRET: 'a-very-long-production-jwt-secret-value-123456',
   CORS_ORIGINS: 'https://app.example.com',
   FIELD_ENCRYPTION_KEY: VALID_FIELD_ENCRYPTION_KEY_HEX,
@@ -221,7 +221,7 @@ describe('validateProductionConfig (ABDM)', () => {
   it('allows production when DATABASE_URL is set', () => {
     withEnv({
       DATABASE_URL:
-        'postgresql://user:pass@db.example.com:5432/medios?schema=public',
+        'postgresql://user:pass@db.example.com:5432/SwasthOS?schema=public',
     });
     expect(() => validateProductionConfig()).not.toThrow();
   });

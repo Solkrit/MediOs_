@@ -2,7 +2,7 @@ import { useAuth } from "../../../context/AuthContext";
 
 // WhatsApp module ability helpers.
 //
-// Built directly on the existing MediOS permission model (AuthContext
+// Built directly on the existing SwasthOS permission model (AuthContext
 // `user.permissions` + `role`). Every whatsapp permission string used below
 // is a regular entry in `user.permissions`, so the standard `can()` behaviour
 // applies. A role-based default is supplied for staff accounts that do not

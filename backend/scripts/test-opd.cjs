@@ -305,7 +305,7 @@ async function main() {
       roleId: otherRole.id,
       name: 'Other Hospital Admin',
       email: `opd-iso-${runId}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const otherPatient = await prisma.patient.create({
@@ -373,7 +373,7 @@ async function main() {
       roleId: limitedRole.id,
       name: 'Limited OPD User',
       email: `no-opd-${runId}@test.com`,
-      passwordHash: await bcrypt.hash('MediOS@12345', 12),
+      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
     },
   });
   const limitedLogin = await request('POST', '/auth/login', {

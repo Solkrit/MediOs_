@@ -33,9 +33,9 @@ const buildValuesForConversation = (conversation) => {
     doctor_name: context?.doctor || "the doctor",
     appointment_date: context?.appointment?.date || "your scheduled date",
     appointment_time: context?.appointment?.time || "",
-    department: context?.department || "MediOS",
-    hospital_name: "MediOS Hospital",
-    report_link: `https://reports.medios.in/RPT-${patient.id.slice(2)}`,
+    department: context?.department || "SwasthOS",
+    hospital_name: "SwasthOS Hospital",
+    report_link: `https://reports.SwasthOS.in/RPT-${patient.id.slice(2)}`,
   };
 };
 
@@ -477,7 +477,7 @@ const InboxPage = () => {
             {!activeConversation ? (
               <div className="wa-thread-empty">
                 <span className="wa-thread-empty-icon" aria-hidden="true">
-                  {user ? initialsOf(user.name || "MediOS") : "WA"}
+                  {user ? initialsOf(user.name || "SwasthOS") : "WA"}
                 </span>
                 <h2>Select a conversation</h2>
                 <p>

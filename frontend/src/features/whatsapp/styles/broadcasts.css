@@ -1,5 +1,5 @@
 /* =========================================================
-   MEDIOS WHATSAPP — BROADCASTS (scoped)
+   SwasthOS WHATSAPP — BROADCASTS (scoped)
    All classes use the wa-* prefix and only target the broadcast
    subtree. Reuses the shared wa-* palette/badge/toast/modal
    styles already defined by inbox.css and templates.css.

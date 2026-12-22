@@ -42,7 +42,7 @@ import {
 import { runSchedulerTaskForEachHospital } from './scheduler-per-hospital-transaction.util';
 import { schedulerSavepoint } from './scheduler-savepoint.util';
 import { formatUtcMinuteWindow } from './scheduler-window.util';
-const SCHEDULER_INTERVAL_NAME = 'medios-job-scheduler-tick';
+const SCHEDULER_INTERVAL_NAME = 'SwasthOS-job-scheduler-tick';
 
 /**
  * Scheduler leader orchestration holds a PostgreSQL session advisory lock on a

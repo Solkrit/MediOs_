@@ -68,7 +68,7 @@ describe('Session authorization freshness (HTTP e2e, real login)', () => {
     if (!ctx.dbReady || !ctx.app || !ctx.world) {
       if (isTestDatabaseRequired()) {
         throw new Error(
-          'Isolated medios_test database is required for session auth HTTP e2e.',
+          'Isolated SwasthOS_test database is required for session auth HTTP e2e.',
         );
       }
       return;
@@ -80,7 +80,7 @@ describe('Session authorization freshness (HTTP e2e, real login)', () => {
     const dbName = await ctx.prisma!.$queryRaw<{ current_database: string }[]>`
       SELECT current_database()
     `;
-    expect(dbName[0]?.current_database).toBe('medios_test');
+    expect(dbName[0]?.current_database).toBe('SwasthOS_test');
 
     await Promise.all([
       setKnownPassword(world.adminA.sub),

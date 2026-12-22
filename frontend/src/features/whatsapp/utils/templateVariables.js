@@ -14,11 +14,11 @@ export const TEMPLATE_VARIABLES = [
     sample: "5:15 PM",
   },
   { key: "department", label: "Department", sample: "Cardiology" },
-  { key: "hospital_name", label: "Hospital Name", sample: "MediOS Hospital" },
+  { key: "hospital_name", label: "Hospital Name", sample: "SwasthOS Hospital" },
   {
     key: "report_link",
     label: "Report Link",
-    sample: "https://reports.medios.in/RPT-20419",
+    sample: "https://reports.SwasthOS.in/RPT-20419",
   },
 ];
 

@@ -2,7 +2,7 @@ import { runSchedulerTaskForEachHospital } from './scheduler-per-hospital-transa
 import { SchedulerTask } from './scheduler.types';
 
 const baseOptions = {
-  scheduler: 'medios-job-scheduler-tick',
+  scheduler: 'SwasthOS-job-scheduler-tick',
   windowKey: '2026-10-04T18:42Z',
   taskName: 'multi-hospital-task',
   taskIndex: 0,

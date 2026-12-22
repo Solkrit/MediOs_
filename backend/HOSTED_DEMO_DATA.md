@@ -70,7 +70,7 @@ seed. Live actions performed through the application follow its normal workflows
 
 ## Nontechnical demo, about six minutes
 
-Opening: **“MediOS brings the front desk, staff and patient-care operations into
+Opening: **“SwasthOS brings the front desk, staff and patient-care operations into
 one place. I’ll show a fictional hospital day, using saved records and a few
 live actions.”**
 

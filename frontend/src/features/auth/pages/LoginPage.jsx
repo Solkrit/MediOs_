@@ -70,7 +70,7 @@ const LoginPage = () => {
             </svg>
           </div>
 
-          <span>MediOS</span>
+          <span>SwasthOS</span>
         </header>
 
         {/* Login form */}
@@ -201,7 +201,7 @@ const LoginPage = () => {
         {/* Footer */}
 
         <footer className="login-footer">
-          <span>© {new Date().getFullYear()} MediOS</span>
+          <span>© {new Date().getFullYear()} SwasthOS</span>
           <span>Staff access</span>
         </footer>
 
