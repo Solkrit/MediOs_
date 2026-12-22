@@ -161,11 +161,11 @@ async function main() {
       roleId: otherRole.id,
       name: 'Other Admin',
       email: `pat-other-${uniqueSuffix}@test.com`,
-      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
+      passwordHash: await bcrypt.hash('MediOS@12345', 12),
     },
   });
   const otherLogin = await request('POST', '/auth/login', {
-    body: loginBody(otherUser.email, 'SwasthOS@12345', otherHospital.code),
+    body: loginBody(otherUser.email, 'MediOS@12345', otherHospital.code),
   });
   const otherToken = otherLogin.body?.accessToken;
 

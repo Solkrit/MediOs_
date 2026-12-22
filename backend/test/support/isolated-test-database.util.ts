@@ -4,9 +4,9 @@ import {
   replaceDatabaseName,
 } from './database-url.util';
 
-export const ISOLATED_E2E_DATABASE_NAME = 'SwasthOS_test';
+export const ISOLATED_E2E_DATABASE_NAME = 'medios_test';
 
-const INTEGRATION_TEST_DATABASE_BLOCKLIST = new Set(['SwasthOS']);
+const INTEGRATION_TEST_DATABASE_BLOCKLIST = new Set(['medios']);
 
 export class ApprovedTestDatabaseConfigError extends Error {
   constructor(message: string) {

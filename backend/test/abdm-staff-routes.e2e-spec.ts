@@ -302,7 +302,7 @@ describe('ABDM staff routes (HTTP e2e, mock mode)', () => {
       if (!dbEvidence?.isolated) {
         pending(
           dbEvidence?.reason ??
-            'HTTP integration writes require isolated SwasthOS_test database',
+            'HTTP integration writes require isolated medios_test database',
         );
         return;
       }
@@ -316,7 +316,7 @@ describe('ABDM staff routes (HTTP e2e, mock mode)', () => {
       pending(dbEvidence?.reason ?? 'isolated database not verified');
       return;
     }
-    expect(dbEvidence.activeDatabaseName).toBe('SwasthOS_test');
+    expect(dbEvidence.activeDatabaseName).toBe('medios_test');
     expect(process.env.ABDM_MOCK_MODE).toBe('true');
     expect(fetchSpy).toBeDefined();
   });

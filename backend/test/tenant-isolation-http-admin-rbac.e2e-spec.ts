@@ -79,7 +79,7 @@ describe('Administrative RBAC and privilege escalation (HTTP e2e)', () => {
     if (!ctx.dbReady || !ctx.app || !ctx.world) {
       if (isTestDatabaseRequired()) {
         throw new Error(
-          'Isolated SwasthOS_test database is required for administrative RBAC HTTP e2e.',
+          'Isolated medios_test database is required for administrative RBAC HTTP e2e.',
         );
       }
       return;
@@ -90,7 +90,7 @@ describe('Administrative RBAC and privilege escalation (HTTP e2e)', () => {
     const dbName = await ctx.prisma!.$queryRaw<{ current_database: string }[]>`
       SELECT current_database()
     `;
-    expect(dbName[0]?.current_database).toBe('SwasthOS_test');
+    expect(dbName[0]?.current_database).toBe('medios_test');
   });
 
   afterAll(() => ctx.close());

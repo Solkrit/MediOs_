@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { DateTime } from 'luxon';
 
-export const FIXTURE_VERSION = 'SwasthOS-checkpoint-v1';
+export const FIXTURE_VERSION = 'medios-checkpoint-v1';
 export const FIXTURE_MODELS = [
   'workSchedule',
   'branch',
@@ -38,10 +38,10 @@ export function assertLocalDemoTarget(
     !['postgresql:', 'postgres:'].includes(url.protocol) ||
     !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) ||
     url.port !== '5433' ||
-    !['SwasthOS', ...(allowTest ? ['SwasthOS_test'] : [])].includes(database)
+    !['medios', ...(allowTest ? ['medios_test'] : [])].includes(database)
   ) {
     throw new Error(
-      'This seed only supports the local SwasthOS database on port 5433.',
+      'This seed only supports the local medios database on port 5433.',
     );
   }
   return { host: url.hostname, port: url.port, database };

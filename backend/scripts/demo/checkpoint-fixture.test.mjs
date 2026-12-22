@@ -23,20 +23,20 @@ const options = {
 
 test('demo seed is restricted to the named local database and disabled in production', () => {
   assert.equal(
-    assertLocalDemoTarget('postgresql://user:password@127.0.0.1:5433/SwasthOS', {
+    assertLocalDemoTarget('postgresql://user:password@127.0.0.1:5433/medios', {
       nodeEnv: 'development',
     }).database,
-    'SwasthOS',
+    'medios',
   );
   for (const url of [
-    'postgresql://user:password@example.com:5433/SwasthOS',
-    'postgresql://user:password@localhost:5432/SwasthOS',
+    'postgresql://user:password@example.com:5433/medios',
+    'postgresql://user:password@localhost:5432/medios',
     'postgresql://user:password@localhost:5433/production',
-    'postgresql://user:password@localhost:5433/SwasthOS_test',
+    'postgresql://user:password@localhost:5433/medios_test',
   ])
     assert.throws(() => assertLocalDemoTarget(url));
   assert.throws(() =>
-    assertLocalDemoTarget('postgresql://localhost:5433/SwasthOS', {
+    assertLocalDemoTarget('postgresql://localhost:5433/medios', {
       nodeEnv: 'production',
     }),
   );
@@ -88,6 +88,9 @@ test('fixture contains the six workflows and leaves both presenters ready for at
   );
 });
 test('IDs remain stable for reruns and dates/hospitals use separate fixture identities', () => {
+  // This identity was deployed before the SwasthOS rebrand. Renaming it would
+  // make reruns insert a different fixture instead of preserving existing rows.
+  assert.equal(checkpointIds('hospital', '2026-12-19')('branch'), '559a0469-ecd0-4886-a485-c444da66a452');
   assert.equal(
     checkpointIds('hospital', '2026-12-19')('branch'),
     checkpointIds('hospital', '2026-12-19')('branch'),

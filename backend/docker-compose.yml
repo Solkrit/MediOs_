@@ -4,17 +4,17 @@ services:
 
     image: postgres:16-alpine
 
-    container_name: SwasthOS-postgres
+    container_name: medios-postgres
 
     restart: unless-stopped
 
     environment:
 
-      POSTGRES_USER: ${POSTGRES_USER:-SwasthOS}
+      POSTGRES_USER: ${POSTGRES_USER:-medios}
 
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or the shell}
 
-      POSTGRES_DB: ${POSTGRES_DB:-SwasthOS}
+      POSTGRES_DB: ${POSTGRES_DB:-medios}
 
     ports:
 
@@ -22,7 +22,7 @@ services:
 
     volumes:
 
-      - SwasthOS_pgdata:/var/lib/postgresql/data
+      - medios_pgdata:/var/lib/postgresql/data
 
     healthcheck:
 
@@ -32,7 +32,7 @@ services:
 
           "CMD-SHELL",
 
-          "pg_isready -U ${POSTGRES_USER:-SwasthOS} -d ${POSTGRES_DB:-SwasthOS}",
+          "pg_isready -U ${POSTGRES_USER:-medios} -d ${POSTGRES_DB:-medios}",
 
         ]
 
@@ -48,7 +48,7 @@ services:
 
     build: .
 
-    container_name: SwasthOS-api
+    container_name: medios-api
 
     restart: unless-stopped
 
@@ -66,13 +66,13 @@ services:
 
       PORT: 3000
 
-      DATABASE_URL: postgresql://${POSTGRES_USER:-SwasthOS}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-SwasthOS}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medios}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-medios}?schema=public
 
-      CLINICAL_STORAGE_LOCAL_ROOT: /var/lib/SwasthOS/clinical-storage
+      CLINICAL_STORAGE_LOCAL_ROOT: /var/lib/medios/clinical-storage
 
     volumes:
 
-      - SwasthOS_clinical_storage:/var/lib/SwasthOS/clinical-storage
+      - medios_clinical_storage:/var/lib/medios/clinical-storage
 
     command: ["node", "dist/src/main.js"]
 
@@ -112,7 +112,7 @@ services:
 
     build: .
 
-    container_name: SwasthOS-worker
+    container_name: medios-worker
 
     restart: unless-stopped
 
@@ -124,7 +124,7 @@ services:
 
       NODE_ENV: production
 
-      DATABASE_URL: postgresql://${POSTGRES_USER:-SwasthOS}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-SwasthOS}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-medios}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-medios}?schema=public
 
     command: ["node", "dist/src/worker.js"]
 
@@ -138,8 +138,8 @@ services:
 
 volumes:
 
-  SwasthOS_pgdata:
+  medios_pgdata:
 
-  SwasthOS_clinical_storage:
+  medios_clinical_storage:
 
 

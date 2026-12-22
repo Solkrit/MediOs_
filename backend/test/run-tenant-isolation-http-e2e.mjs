@@ -20,7 +20,7 @@ if (!tenantUrl) {
     console.error('Missing TENANT_TEST_DATABASE_URL and DATABASE_URL');
     process.exit(1);
   }
-  tenantUrl = base.replace(/\/([^/?]+)(\?.*)?$/, '/SwasthOS_test$2');
+  tenantUrl = base.replace(/\/([^/?]+)(\?.*)?$/, '/medios_test$2');
 }
 
 const child = spawnSync(

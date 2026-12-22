@@ -8,7 +8,7 @@ The additive checkpoint seed is separate from the standard development seed. **D
 
 ## Current prepared demo
 
-- Database: existing local PostgreSQL 16, `127.0.0.1:5433/SwasthOS`.
+- Database: existing local PostgreSQL 16, `127.0.0.1:5433/medios`.
 - Hospital code: `DEMO`.
 - Branch: **Checkpoint Demo · 2026-12-19**.
 - Presenter: `checkpoint.20261219.presenter@example.test`.
@@ -66,7 +66,7 @@ New accounts use `DEMO_SEED_PASSWORD` if set, otherwise `SEED_ADMIN_PASSWORD`; a
 
 ## Preservation guarantees and limitations
 
-- The CLI refuses production mode, remote hosts, ports other than 5433 and database names other than `SwasthOS`.
+- The CLI refuses production mode, remote hosts, ports other than 5433 and database names other than `medios`.
 - It requires the existing DEMO hospital, roles and plan features. It never changes existing hospital, role, permission or plan configuration.
 - IDs are stable for the same hospital/date/version. Inserts use `findUnique` followed by `create`; there are no record updates/deletes and no reset command.
 - The entire fixture runs in one transaction. Natural-key collisions fail and roll back instead of updating the conflicting row.
@@ -88,4 +88,4 @@ cd backend
 node --env-file=var/local-postgres/test.env --test scripts/demo/checkpoint-seed.integration.test.mjs
 ```
 
-That integration test requires `REQUIRE_TEST_DATABASE=true` and refuses any database other than local `SwasthOS_test`. Unit and PostgreSQL tests passed before the local seed was run. Read-only API checks then confirmed presenter login/branch scoping, all six feature datasets and unused presenter attendance.
+That integration test requires `REQUIRE_TEST_DATABASE=true` and refuses any database other than local `medios_test`. Unit and PostgreSQL tests passed before the local seed was run. Read-only API checks then confirmed presenter login/branch scoping, all six feature datasets and unused presenter attendance.

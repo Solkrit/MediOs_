@@ -19,7 +19,7 @@ test(
     });
     assert.equal(
       target.database,
-      'SwasthOS_test',
+      'medios_test',
       'Integration verification must use the isolated test database.',
     );
     const prisma = new PrismaClient();

@@ -544,7 +544,7 @@ describe('JobSchedulerService (integration)', () => {
   function applyIntegrationSchedulerEnv(): void {
     process.env.JOB_SCHEDULER_ENABLED = 'true';
     process.env.JOB_SCHEDULER_TEST_HOSPITAL_ID = hospitalId;
-    process.env.JOB_SCHEDULER_LEADER_LOCK_KEY = `SwasthOS:job-scheduler:leader:jest:${runId}`;
+    process.env.JOB_SCHEDULER_LEADER_LOCK_KEY = `medios:job-scheduler:leader:jest:${runId}`;
     process.env.JOB_CONSENT_EXPIRE_SCHEDULER_ENABLED = 'false';
     process.env.JOB_BILLING_PAYMENT_RECONCILE_SCHEDULER_ENABLED = 'false';
     process.env.JOB_BILLING_REFUND_RECONCILE_SCHEDULER_ENABLED = 'false';
@@ -577,7 +577,7 @@ describe('JobSchedulerService (integration)', () => {
       return;
     }
 
-    process.env.JOB_SCHEDULER_LEADER_LOCK_KEY = `SwasthOS:job-scheduler:leader:jest:${runId}`;
+    process.env.JOB_SCHEDULER_LEADER_LOCK_KEY = `medios:job-scheduler:leader:jest:${runId}`;
 
     const hospital = await prisma.hospital.create({
       data: {

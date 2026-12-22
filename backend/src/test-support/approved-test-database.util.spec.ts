@@ -5,27 +5,27 @@ import {
 } from '../../test/support/isolated-test-database.util';
 
 describe('approved test database URL validation', () => {
-  it('accepts SwasthOS_test in DATABASE_URL', () => {
+  it('accepts medios_test in DATABASE_URL', () => {
     const url =
-      'postgresql://user:secret@localhost:5432/SwasthOS_test?schema=public';
+      'postgresql://user:secret@localhost:5432/medios_test?schema=public';
     expect(assertApprovedTestDatabaseConfiguredUrl(url)).toBe(url);
   });
 
-  it('rejects the development SwasthOS database name', () => {
+  it('rejects the development medios database name', () => {
     expect(() =>
       assertApprovedTestDatabaseConfiguredUrl(
-        'postgresql://user:secret@localhost:5433/SwasthOS?schema=public',
+        'postgresql://user:secret@localhost:5433/medios?schema=public',
       ),
     ).toThrow(ApprovedTestDatabaseConfigError);
 
     try {
       assertApprovedTestDatabaseConfiguredUrl(
-        'postgresql://user:secret@localhost:5433/SwasthOS?schema=public',
+        'postgresql://user:secret@localhost:5433/medios?schema=public',
       );
     } catch (error) {
       expect(error).toBeInstanceOf(ApprovedTestDatabaseConfigError);
       const message = (error as Error).message;
-      expect(message).toContain('SwasthOS');
+      expect(message).toContain('medios');
       expect(message).toContain(ISOLATED_E2E_DATABASE_NAME);
       expect(message).not.toContain('secret');
       expect(message).not.toContain('postgresql://');

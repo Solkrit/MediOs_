@@ -260,7 +260,7 @@ async function main() {
       roleId: otherRole.id,
       name: 'Other Hospital Admin',
       email: `abdm-iso-${runId}@test.com`,
-      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
+      passwordHash: await bcrypt.hash('MediOS@12345', 12),
     },
   });
 
@@ -321,7 +321,7 @@ async function main() {
       roleId: limitedRole.id,
       name: 'Limited User',
       email: limitedUserEmail,
-      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
+      passwordHash: await bcrypt.hash('MediOS@12345', 12),
     },
   });
 
@@ -649,7 +649,7 @@ async function main() {
 
   const mockHfrSearch = await request('POST', '/abdm/hfr/search', {
     token,
-    body: { facilityName: 'SwasthOS' },
+    body: { facilityName: 'MediOS' },
   });
   if (
     mockHfrSearch.status === 201 ||
@@ -662,7 +662,7 @@ async function main() {
 
   const hfrSearchDenied = await request('POST', '/abdm/hfr/search', {
     token: limitedToken,
-    body: { facilityName: 'SwasthOS' },
+    body: { facilityName: 'MediOS' },
   });
   if (hfrSearchDenied.status === 403) {
     pass('40 HFR search permission enforcement', '403');
@@ -674,7 +674,7 @@ async function main() {
   if (
     hfrSync.status === 201 ||
     (hfrSync.status === 200 &&
-      hfrSync.body?.hfrFacilityName === 'SwasthOS Demo Hospital' &&
+      hfrSync.body?.hfrFacilityName === 'MediOS Demo Hospital' &&
       hfrSync.body?.lastSyncedAt)
   ) {
     pass('41 HFR sync updates cached metadata');

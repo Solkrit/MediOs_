@@ -312,7 +312,7 @@ async function main() {
       roleId: otherRole.id,
       name: 'Other ER User',
       email: `other-emg-${runId}@test.com`,
-      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
+      passwordHash: await bcrypt.hash('MediOS@12345', 12),
     },
   });
   const otherEncounter = await prisma.clinicalEncounter.create({
@@ -373,7 +373,7 @@ async function main() {
       roleId: limitedRole.id,
       name: 'Limited ER User',
       email: `no-emg-${runId}@test.com`,
-      passwordHash: await bcrypt.hash('SwasthOS@12345', 12),
+      passwordHash: await bcrypt.hash('MediOS@12345', 12),
     },
   });
   const limitedLogin = await request('POST', '/auth/login', {

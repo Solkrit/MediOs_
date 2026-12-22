@@ -23,8 +23,8 @@ jobs:
     env:
       CI: true
       NODE_ENV: test
-      DATABASE_URL: postgresql://SwasthOS:SwasthOS@localhost:5432/SwasthOS_test?schema=public
-      TENANT_TEST_DATABASE_URL: postgresql://SwasthOS:SwasthOS@localhost:5432/SwasthOS_test?schema=public
+      DATABASE_URL: postgresql://medios:medios@localhost:5432/medios_test?schema=public
+      TENANT_TEST_DATABASE_URL: postgresql://medios:medios@localhost:5432/medios_test?schema=public
       REQUIRE_TEST_DATABASE: 'true'
       JWT_SECRET: ci-jwt-secret-at-least-thirty-two-characters-long
 
@@ -32,13 +32,13 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: SwasthOS
-          POSTGRES_PASSWORD: SwasthOS
-          POSTGRES_DB: SwasthOS_test
+          POSTGRES_USER: medios
+          POSTGRES_PASSWORD: medios
+          POSTGRES_DB: medios_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U SwasthOS -d SwasthOS_test"
+          --health-cmd "pg_isready -U medios -d medios_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
