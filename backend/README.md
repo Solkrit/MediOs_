@@ -1,4 +1,4 @@
-# MediOS backend
+# SwasthOS backend
 
 NestJS REST API for hospital operations with Prisma, PostgreSQL, JWT authentication, RBAC, and domain modules across patients, scheduling, billing, clinical, pharmacy, insurance, ABDM, and more.
 
@@ -224,7 +224,7 @@ Use `npm run prisma:seed` only when you intend to create or refresh **demo** hos
 
 ### Data residency, backups, and privacy retention (J4)
 
-MediOS does **not** enforce cloud region or backup policy in application code. Production operators must define **deployment and infrastructure** controls, including:
+SwasthOS does **not** enforce cloud region or backup policy in application code. Production operators must define **deployment and infrastructure** controls, including:
 
 - Application and worker compute in an **India-region** footprint appropriate to your DPDP and contractual obligations
 - **PostgreSQL** hosted in India with **encryption at rest** on primary storage

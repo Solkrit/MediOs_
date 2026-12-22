@@ -43,7 +43,7 @@ export default function StaffConsoleLayout() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <h2>MediOS</h2>
+          <h2>SwasthOS</h2>
           <span>Staff Console</span>
         </div>
 

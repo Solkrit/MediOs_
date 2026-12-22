@@ -91,7 +91,7 @@ describe('ResendEmailProviderAdapter', () => {
   it('returns sent with provider message id on success', async () => {
     const adapter = createAdapter(async () => ({
       ready: true,
-      from: 'MediOS <notify@example.com>',
+      from: 'SwasthOS <notify@example.com>',
       apiKey: 're_test_key',
     }));
 
@@ -112,7 +112,7 @@ describe('ResendEmailProviderAdapter', () => {
   it('returns failed with bounded reason when provider returns validation error', async () => {
     const adapter = createAdapter(async () => ({
       ready: true,
-      from: 'MediOS <notify@example.com>',
+      from: 'SwasthOS <notify@example.com>',
       apiKey: 're_test_key',
     }));
 
@@ -137,7 +137,7 @@ describe('ResendEmailProviderAdapter', () => {
   it('returns retryable when send throws', async () => {
     const adapter = createAdapter(async () => ({
       ready: true,
-      from: 'MediOS <notify@example.com>',
+      from: 'SwasthOS <notify@example.com>',
       apiKey: 're_test_key',
     }));
 

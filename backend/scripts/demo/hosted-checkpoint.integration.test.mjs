@@ -28,6 +28,7 @@ test('hosted checkpoint preserves the demo admin and live edits, seeds all six a
         assert.equal(first.presenterAttendance.length, 2);
         assert.ok(first.presenterAttendance.every(user => user.readyForLiveClockIn));
         assert.deepEqual(await tx.user.findUnique({ where: { id: admin.id } }), admin);
+        await tx.hospital.update({ where: { id: hospital.hospitalId }, data: { name: 'MediOS Demo Hospital' } });
         await tx.appointment.update({ where: { id: first.summary.live.rescheduleAppointmentId }, data: { notes: 'Preserve this rehearsal edit', status: 'COMPLETED' } });
         const second = await seedHostedCheckpoint(tx, { day: '2026-12-22', passwordHash: hash });
         assert.deepEqual(second.changes.created, {});

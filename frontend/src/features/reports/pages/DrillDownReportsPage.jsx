@@ -203,7 +203,7 @@ export default function DrillDownReportsPage() {
     <main className="reports-page">
       <header className="reports-page-header">
         <div>
-          <span className="reports-eyebrow">MEDIOS / ANALYTICS</span>
+          <span className="reports-eyebrow">SwasthOS / ANALYTICS</span>
           <h1>Reports &amp; Analytics</h1>
        
         </div>

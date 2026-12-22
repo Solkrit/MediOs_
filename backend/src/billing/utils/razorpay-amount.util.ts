@@ -5,7 +5,7 @@ export function normalizeProviderAmountPaise(amountPaise: number): Prisma.Decima
   return roundMoney(toDecimal(amountPaise).div(100));
 }
 
-/** Matches MediOS billing payment webhook amount verification (paise → decimal). */
+/** Matches SwasthOS billing payment webhook amount verification (paise → decimal). */
 export function providerAmountsMatch(
   expectedAmount: Prisma.Decimal,
   providerAmountPaise: number | undefined,

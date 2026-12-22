@@ -1,9 +1,14 @@
-# MediOS
+# SwasthOS
 
 Hospital operating system with separate frontend and backend applications in one repository.
 
+The product is branded SwasthOS. Existing database names, Docker volumes, browser
+storage keys, demo fixture IDs and scheduler/bootstrap locks retain their legacy
+identifiers so the rename does not disconnect saved data or active sessions.
+Existing `MEDIOS_PUBLIC_API_URL` configuration remains supported.
+
 ```text
-MediOS/
+SwasthOS/
   frontend/          React + Vite app, assets and frontend environment files
     src/
     public/

@@ -75,7 +75,7 @@ function reportTitle(type: ReportExportType): string {
     case ReportExportType.ATTENDANCE_SUMMARY:
       return 'Staff Attendance Summary';
     default:
-      return `MediOS Report (${type})`;
+      return `SwasthOS Report (${type})`;
   }
 }
 

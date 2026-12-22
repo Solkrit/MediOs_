@@ -32,7 +32,7 @@ export type HfrSearchResult = {
 const MOCK_FACILITIES: HfrFacilitySummary[] = [
   {
     facilityId: 'IN3410000261',
-    facilityName: 'MediOS Demo Hospital',
+    facilityName: 'SwasthOS Demo Hospital',
     facilityStatus: 'Approved',
     ownership: 'Private',
     stateName: 'PUDUCHERRY',
@@ -42,7 +42,7 @@ const MOCK_FACILITIES: HfrFacilitySummary[] = [
   },
   {
     facilityId: 'IN3410000260',
-    facilityName: 'MediOS Sample Clinic',
+    facilityName: 'SwasthOS Sample Clinic',
     facilityStatus: 'Submitted',
     ownership: 'Private',
     stateName: 'PUDUCHERRY',

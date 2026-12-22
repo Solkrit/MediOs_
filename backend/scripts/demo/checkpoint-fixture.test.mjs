@@ -88,6 +88,9 @@ test('fixture contains the six workflows and leaves both presenters ready for at
   );
 });
 test('IDs remain stable for reruns and dates/hospitals use separate fixture identities', () => {
+  // This identity was deployed before the SwasthOS rebrand. Renaming it would
+  // make reruns insert a different fixture instead of preserving existing rows.
+  assert.equal(checkpointIds('hospital', '2026-12-19')('branch'), '559a0469-ecd0-4886-a485-c444da66a452');
   assert.equal(
     checkpointIds('hospital', '2026-12-19')('branch'),
     checkpointIds('hospital', '2026-12-19')('branch'),

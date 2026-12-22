@@ -10,7 +10,7 @@ export class HealthController {
   @Get()
   root() {
     return {
-      name: 'medios-backend',
+      name: 'SwasthOS-backend',
       status: 'ok',
     };
   }
@@ -21,7 +21,7 @@ export class HealthController {
 
     return {
       status: 'ok',
-      service: 'medios-backend',
+      service: 'SwasthOS-backend',
       database: databaseUp ? 'up' : 'down',
       uptime: process.uptime(),
     };

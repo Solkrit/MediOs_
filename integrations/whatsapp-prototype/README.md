@@ -1,4 +1,4 @@
-# MediOS WhatsApp backend
+# SwasthOS WhatsApp backend
 
 > Preserved prototype after importing the full hospital backend. This directory is `integrations/whatsapp-prototype/`, not the main `backend/`. Use its own database and credentials; do not mix its migrations or offline JWTs with the hospital backend. See ../../backend/MERGE_NOTES.md.
 
@@ -37,7 +37,7 @@ One configured business number maps to exactly one hospital/branch. Other busine
 
 ## Authentication boundary
 
-There is no registration/login endpoint and no default admin or token bypass. Integrate with the existing MediOS auth service. This slice expects HS256 JWTs signed with JWT_SECRET, matching JWT_ISSUER and JWT_AUDIENCE, containing exp, sub, hospitalId, branchId and permissions (string array). Confirm the real backend contract before connecting; replace the guard with its existing JwtAuthGuard/PermissionsGuard when merging. Refresh tokens and revocation remain the responsibility of that service.
+There is no registration/login endpoint and no default admin or token bypass. Integrate with the existing SwasthOS auth service. This slice expects HS256 JWTs signed with JWT_SECRET, matching JWT_ISSUER and JWT_AUDIENCE, containing exp, sub, hospitalId, branchId and permissions (string array). Confirm the real backend contract before connecting; replace the guard with its existing JwtAuthGuard/PermissionsGuard when merging. Refresh tokens and revocation remain the responsibility of that service.
 
 ## API contract
 
@@ -60,11 +60,11 @@ Conversation fields include phone/displayName, patientId (nullable), assignedTo 
 
 ## Remaining integration work
 
-- Existing MediOS patient resolution, staff membership/assignment and refresh-session integration. No duplicate Patient/User tables were invented here.
+- Existing SwasthOS patient resolution, staff membership/assignment and refresh-session integration. No duplicate Patient/User tables were invented here.
 - Central login integration. An optional API inbox now supports an in-memory backend session, history pagination, delivery polling and uncertain-state display. VITE_WHATSAPP_MODE in frontend/.env.local selects demo or api explicitly.
 - Approved Meta templates, template sends outside the reply window, opt-in/opt-out, broadcasts and per-recipient campaign jobs.
 - Guided booking, reminder/report/prescription automation via the existing domain services and event outbox. This slice queues its own messages transactionally; it does not yet consume the other backend's outbox.
 - Media download/upload, audit querying/retention, webhook/auth rate limiting, deployment configuration and operational reconciliation.
 - PostgreSQL integration verification. Initial migration SQL and a dependency lockfile are committed-ready; neither database execution nor live Meta sends have been performed.
 
-Do not enable broadcasts/automation with patient data until consent/preferences and the existing domain service boundaries are integrated. Credentials, deployment readiness, live Meta connectivity and compatibility with the separate MediOS backend are not verified.
+Do not enable broadcasts/automation with patient data until consent/preferences and the existing domain service boundaries are integrated. Credentials, deployment readiness, live Meta connectivity and compatibility with the separate SwasthOS backend are not verified.

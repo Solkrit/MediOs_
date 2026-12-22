@@ -22,7 +22,7 @@ describe('OpenAPI document', () => {
 
   it('generates staff JWT security scheme and key self-service paths', () => {
     const config = new DocumentBuilder()
-      .setTitle('MediOS API')
+      .setTitle('SwasthOS API')
       .addBearerAuth(
         { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
         STAFF_JWT_BEARER_SCHEME,
@@ -53,7 +53,7 @@ describe('OpenAPI document', () => {
   it('documents prioritized operation tags across modules', () => {
     const document = SwaggerModule.createDocument(
       app,
-      new DocumentBuilder().setTitle('MediOS API').build(),
+      new DocumentBuilder().setTitle('SwasthOS API').build(),
     );
 
     const allTags = new Set<string>();

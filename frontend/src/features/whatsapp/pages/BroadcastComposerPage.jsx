@@ -554,7 +554,7 @@ const BroadcastComposerPage = () => {
                                   audience using the selected approved
                                   template. Recipients have previously
                                   opted in to receive messages from{" "}
-                                  MediOS Hospital.
+                                  SwasthOS Hospital.
                                 </p>
                               </>
                             )}

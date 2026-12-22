@@ -42,8 +42,8 @@ describe('plan-bootstrap integration', () => {
   itDb('ensureDemoHospitalStarterPlan moves DEMO off legacy enterprise only', async () => {
     const demo = await prisma.hospital.upsert({
       where: { code: 'DEMO' },
-      update: { name: 'MediOS Demo Hospital' },
-      create: { code: 'DEMO', name: 'MediOS Demo Hospital' },
+      update: { name: 'SwasthOS Demo Hospital' },
+      create: { code: 'DEMO', name: 'SwasthOS Demo Hospital' },
     });
 
     const other = await prisma.hospital.create({

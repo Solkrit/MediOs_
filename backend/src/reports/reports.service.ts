@@ -1170,7 +1170,7 @@ export class ReportsService {
 
   private buildFilename(prefix: string, ext: string): string {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-    return `medios-report-${prefix}-${stamp}.${ext}`;
+    return `SwasthOS-report-${prefix}-${stamp}.${ext}`;
   }
 
   private async buildPdfExport(

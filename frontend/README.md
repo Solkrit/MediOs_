@@ -1,4 +1,4 @@
-# MediOS Frontend
+# SwasthOS Frontend
 
 
 ## Getting started

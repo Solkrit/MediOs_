@@ -2,7 +2,7 @@ import React from "react";
 
 const mockRegistryData = {
   hfr: {
-    name: "MediOS Hospital",
+    name: "SwasthOS Hospital",
     id: "HFR-IND-45821",
     status: "Verified",
     lastUpdated: "18 Sep 2026",

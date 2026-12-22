@@ -6,7 +6,7 @@ import { DEFAULT_ROLE_TEMPLATES } from '../roles/role-templates';
 
 export const HOSTED_DEMO = {
   code: 'DEMO',
-  name: 'MediOS Demo Hospital',
+  name: 'SwasthOS Demo Hospital',
   adminEmail: 'admin@test.com',
   adminName: 'Demo Admin',
 } as const;

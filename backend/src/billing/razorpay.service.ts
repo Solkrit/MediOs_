@@ -170,7 +170,7 @@ export class RazorpayService {
         client.paymentLink.create({
           amount: amountPaise,
           currency: input.currency,
-          description: `MediOS invoice ${input.invoiceNumber}`,
+          description: `SwasthOS invoice ${input.invoiceNumber}`,
           reference_id: input.paymentId,
           notify: {
             sms: false,
