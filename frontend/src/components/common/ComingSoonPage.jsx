@@ -54,7 +54,7 @@ export default function ComingSoonPage({ moduleName = "This module" }) {
         </button>
 
         <span className="coming-soon-footer">
-          SwasthOS 
+          SwasthOS
         </span>
       </div>
     </div>
