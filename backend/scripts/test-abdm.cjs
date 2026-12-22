@@ -649,7 +649,7 @@ async function main() {
 
   const mockHfrSearch = await request('POST', '/abdm/hfr/search', {
     token,
-    body: { facilityName: 'MediOS' },
+    body: { facilityName: 'SwasthOS' },
   });
   if (
     mockHfrSearch.status === 201 ||
@@ -662,7 +662,7 @@ async function main() {
 
   const hfrSearchDenied = await request('POST', '/abdm/hfr/search', {
     token: limitedToken,
-    body: { facilityName: 'MediOS' },
+    body: { facilityName: 'SwasthOS' },
   });
   if (hfrSearchDenied.status === 403) {
     pass('40 HFR search permission enforcement', '403');
@@ -674,7 +674,7 @@ async function main() {
   if (
     hfrSync.status === 201 ||
     (hfrSync.status === 200 &&
-      hfrSync.body?.hfrFacilityName === 'MediOS Demo Hospital' &&
+      hfrSync.body?.hfrFacilityName === 'SwasthOS Demo Hospital' &&
       hfrSync.body?.lastSyncedAt)
   ) {
     pass('41 HFR sync updates cached metadata');
