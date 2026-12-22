@@ -1,5 +1,8 @@
 # Six-feature review
 
+For the deployed meeting, follow the [hosted seeding steps and nontechnical
+demo script](../backend/HOSTED_DEMO_DATA.md). Local fixtures are not copied to Neon.
+
 These are connected hospital workflows, using staff authentication and the NestJS API. Other visible hospital screens can still contain demo data. This document does not certify production readiness.
 
 The [OPD check-in and patient queue](OPD.md) is now connected as the next workflow after appointment scheduling.

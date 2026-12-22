@@ -1,5 +1,9 @@
 # Local six-feature checkpoint dataset
 
+For a meeting on the deployed Vercel/Neon website, use the separate
+[hosted demo command and nontechnical walkthrough](HOSTED_DEMO_DATA.md).
+The local command below remains restricted to the local database.
+
 The additive checkpoint seed is separate from the standard development seed. **Do not run `prisma:seed` to refresh this demo:** that older script updates the existing DEMO hospital/admin account.
 
 ## Current prepared demo
