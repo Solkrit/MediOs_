@@ -253,7 +253,7 @@ describe('BillingService branch scope', () => {
       });
 
       expect(updated.notes).toBe('Updated');
-      expect(prisma.invoice.update.mock.calls[0][0].where).toEqual({ id: invoiceIdA, status: InvoiceStatus.DRAFT });
+      expect(prisma.invoice.update.mock.calls[0][0].where).toEqual({ id: invoiceIdA, status: InvoiceStatus.DRAFT, hospitalId, branchId: branchA });
     });
 
     it('rejects an edit if another request issued the invoice after the initial read', async () => {
@@ -267,7 +267,7 @@ describe('BillingService branch scope', () => {
       prisma.invoice.findFirst.mockResolvedValue(draftInvoiceA);
       prisma.invoice.update.mockRejectedValue(new Prisma.PrismaClientKnownRequestError('Record changed', { code: 'P2025', clientVersion: 'test' }));
       await expect(service.updateStatus(branchUser, invoiceIdA, { status: InvoiceStatus.ISSUED })).rejects.toThrow(ConflictException);
-      expect(prisma.invoice.update.mock.calls[0][0].where).toEqual({ id: invoiceIdA, status: InvoiceStatus.DRAFT });
+      expect(prisma.invoice.update.mock.calls[0][0].where).toEqual({ id: invoiceIdA, status: InvoiceStatus.DRAFT, hospitalId, branchId: branchA });
       expect(auditService.log).not.toHaveBeenCalled();
     });
 

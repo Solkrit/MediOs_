@@ -547,6 +547,8 @@ export class BillingService {
         where: {
           id: invoiceId,
           status: InvoiceStatus.DRAFT,
+          hospitalId: user.hospitalId,
+          branchId: existing.branchId,
         },
         data: {
           ...(nextBranchId !== undefined && { branchId: nextBranchId }),
@@ -632,6 +634,8 @@ export class BillingService {
       where: {
         id: invoiceId,
         status: existing.status,
+        hospitalId: user.hospitalId,
+        branchId: existing.branchId,
       },
       data: {
         status: dto.status,
