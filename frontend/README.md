@@ -1,6 +1,7 @@
 # SwasthOS Frontend
 
 Connected workflow: [Billing and invoice integration](BILLING.md).
+Connected workflow: [Clinical records, SOAP revisions and prescriptions](CLINICAL.md).
 
 
 ## Getting started
