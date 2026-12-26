@@ -69,7 +69,7 @@ const encounterInclude = {
   soapNote: true,
   diagnoses: { orderBy: { createdAt: 'asc' as const } },
   prescriptions: {
-    include: { items: true },
+    include: { items: true, safetyEvaluation: { include: { findings: true } } },
     orderBy: { createdAt: 'desc' as const },
   },
 } satisfies Prisma.ClinicalEncounterInclude;
@@ -929,7 +929,7 @@ export class ClinicalService {
         hospitalId: user.hospitalId,
         encounterId,
       },
-      include: { items: true },
+      include: { items: true, safetyEvaluation: { include: { findings: true } } },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -937,7 +937,7 @@ export class ClinicalService {
   async getPrescription(user: AuthenticatedUser, prescriptionId: string) {
     const prescription = await this.prisma.prescription.findUnique({
       where: { id: prescriptionId },
-      include: { items: true, encounter: true },
+      include: { items: true, encounter: true, safetyEvaluation: { include: { findings: true } } },
     });
 
     if (!prescription || prescription.hospitalId !== user.hospitalId) {

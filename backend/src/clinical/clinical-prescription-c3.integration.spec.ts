@@ -289,6 +289,11 @@ describe('Clinical prescription C3.1 integration', () => {
       items: [{ medicationName: 'Cetirizine', quantity: 10 }],
     });
 
+    const reloaded = await clinicalService.getPrescription(user(), rx.id);
+    expect(reloaded.safetyEvaluation).not.toBeNull();
+    expect(reloaded.safetyEvaluation!.interactionAdapterStatus).toBe('UNAVAILABLE');
+    expect(Array.isArray(reloaded.safetyEvaluation!.findings)).toBe(true);
+
     const outbox = await prisma.domainEventOutbox.findFirstOrThrow({
       where: {
         hospitalId,
