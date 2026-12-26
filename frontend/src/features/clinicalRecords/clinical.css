@@ -1,0 +1,6 @@
+.clinical-page fieldset.clinical-api-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.clinical-page .clinical-form-actions, .clinical-page .clinical-card-header { flex-wrap: wrap; gap: 12px; }
+.clinical-page .clinical-form-field select { width: 100%; padding: 12px; border: 1px solid #d9ddd8; border-radius: 6px; font: inherit; background: #fff; }
+.clinical-page [role="alert"] { color: #9c493d; }
+.clinical-page .clinical-api-history p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.clinical-page button:disabled { opacity: .55; cursor: not-allowed; }

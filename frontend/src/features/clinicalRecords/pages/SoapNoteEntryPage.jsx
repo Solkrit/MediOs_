@@ -1,289 +1,50 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
-import AttachmentUpload from "../components/AttachmentUpload";
-import Icd10Lookup from "../components/Icd10Lookup";
-import SoapFields from "../components/SoapFields";
-import {
-  addClinicalNote,
-  useClinicalNotes,
-} from "../ClinicalNotesStore";
-
-
-const emptyNote = {
-  patientName: "",
-  patientId: "",
-  subjective: "",
-  objective: "",
-  assessment: "",
-  plan: "",
-};
-
-const soapSections = [
-  { key: "subjective", label: "Subjective" },
-  { key: "objective", label: "Objective" },
-  { key: "assessment", label: "Assessment" },
-  { key: "plan", label: "Plan" },
-];
+import { useEffect, useState } from 'react';
+import { clinicalRecordsService as api } from '../../../services/clinicalRecordsService.js';
+import SoapFields from '../components/SoapFields.jsx';
+import Icd10Lookup from '../components/Icd10Lookup.jsx';
+import { ClinicalFeedback, EncounterActions, NewEncounter, PatientAndEncounters, useClinicalWorkspace } from '../ClinicalWorkspace.jsx';
+import { soapForm, soapPayload, soapSections } from '../clinicalData.js';
+import { instant } from '../../operations/operationsData.js';
 
 export default function SoapNoteEntryPage() {
-  const navigate = useNavigate();
-  const savedNotes = useClinicalNotes();
+  const w = useClinicalWorkspace();
+  const [form, setForm] = useState(() => soapForm()), [diagnosis, setDiagnosis] = useState(null), [diagnosisType, setDiagnosisType] = useState('PRIMARY');
+  const [validation, setValidation] = useState(''), [versions, setVersions] = useState(null), [versionPage, setVersionPage] = useState(1), [historyError, setHistoryError] = useState('');
+  const [attachments, setAttachments] = useState([]), [attachmentError, setAttachmentError] = useState('');
+  const dirty = w.ready && JSON.stringify(form) !== JSON.stringify(soapForm(w.encounter.soapNote));
+  const editable = w.ready && w.canManage && !w.busy && !w.uncertain && w.encounter.status !== 'CANCELLED';
+  const guard = () => !dirty || window.confirm('Discard unsaved clinical note changes?');
+  useEffect(() => { if (w.encounter) { setForm(soapForm(w.encounter.soapNote)); setDiagnosis(null); setValidation(''); } }, [w.encounter]);
+  useEffect(() => { setVersionPage(1); }, [w.encounterId]);
+  useEffect(() => {
+    let active = true; setVersions(null); setHistoryError('');
+    if (!w.encounterId) return;
+    api.soapVersions(w.encounterId, versionPage).then(rows => { if (active) setVersions(rows); }).catch(error => { if (active) setHistoryError(error.message); });
+    return () => { active = false; };
+  }, [w.encounterId, w.revision, versionPage]);
+  useEffect(() => {
+    let active = true; setAttachments([]); setAttachmentError('');
+    if (!w.encounterId) return;
+    api.attachments(w.encounterId).then(rows => { if (active) setAttachments(rows); }).catch(error => { if (active) setAttachmentError(error.message); });
+    return () => { active = false; };
+  }, [w.encounterId, w.revision]);
 
-  const [note, setNote] = useState({ ...emptyNote });
-  const [diagnosis, setDiagnosis] = useState(null);
-  const [attachments, setAttachments] = useState([]);
-  const [feedback, setFeedback] = useState("");
-  const [expandedNoteId, setExpandedNoteId] = useState(null);
-
-  function updateField(field, value) {
-    setNote((current) => ({
-      ...current,
-      [field]: value,
-    }));
-
-    setFeedback("");
-  }
-
-  function resetForm() {
-    setNote({ ...emptyNote });
-    setDiagnosis(null);
-    setAttachments([]);
-  }
-
-  function handleSave(event) {
-    event.preventDefault();
-
-    if (!note.patientName.trim()) {
-      setFeedback("Please enter the patient's name.");
-      return;
-    }
-
-    const hasSoapContent = soapSections.some((section) =>
-      note[section.key].trim()
-    );
-
-    if (!hasSoapContent) {
-      setFeedback("Please complete at least one SOAP section.");
-      return;
-    }
-
-    const savedNote = {
-      ...note,
-      id: `NOTE-${Date.now()}`,
-      patientName: note.patientName.trim(),
-      patientId: note.patientId.trim(),
-      diagnosis: diagnosis ? { ...diagnosis } : null,
-      attachments: attachments.map((file) => ({ ...file })),
-      visitId: `VISIT-${Date.now()}`,
-      savedAt: new Date().toLocaleString(),
-      createdAt: new Date().toISOString(),
-    };
-
-    addClinicalNote(savedNote);
-
-    // Clear the form immediately so the next note starts fresh.
-    resetForm();
-    setFeedback("Clinical note saved successfully.");
-    setExpandedNoteId(savedNote.id);
-  }
-
-  return (
-    <div className="page-content clinical-page">
-      <div className="page-header">
-        <div>
-          <h1>Clinical Notes</h1>
-     
-        </div>
-
-        <button
-          type="button"
-          className="secondary-action"
-          onClick={() => navigate("/staff/clinical-records")}
-        >
-          ← Back to Clinical Records
-        </button>
-      </div>
-
-      <form onSubmit={handleSave}>
-        <section className="clinical-card">
-          <div className="clinical-card-header">
-            <h2>Patient Details</h2>
-          </div>
-
-          <div className="clinical-form-grid">
-            <div className="clinical-form-field">
-              <label htmlFor="note-patient-name">Patient Name *</label>
-              <input
-                id="note-patient-name"
-                type="text"
-                value={note.patientName}
-                onChange={(event) =>
-                  updateField("patientName", event.target.value)
-                }
-                required
-              />
-            </div>
-
-            <div className="clinical-form-field">
-              <label htmlFor="note-patient-id">Patient ID</label>
-              <input
-                id="note-patient-id"
-                type="text"
-                value={note.patientId}
-                onChange={(event) =>
-                  updateField("patientId", event.target.value)
-                }
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className="clinical-card">
-          <div className="clinical-card-header">
-            <h2>Clinical Note</h2>
-          </div>
-
-          <SoapFields value={note} onChange={updateField} />
-
-          <div className="clinical-diagnosis-section">
-            <Icd10Lookup
-              value={diagnosis}
-              onChange={(value) => {
-                setDiagnosis(value);
-                setFeedback("");
-              }}
-            />
-          </div>
-        </section>
-
-        <section className="clinical-card">
-          <div className="clinical-card-header">
-            <h2>Visit Attachments</h2>
-          </div>
-
-          <AttachmentUpload
-            files={attachments}
-            onChange={(files) => {
-              setAttachments(files);
-              setFeedback("");
-            }}
-          />
-        </section>
-
-        {feedback && (
-          <p
-            className={`clinical-feedback ${
-              feedback.includes("successfully")
-                ? "clinical-feedback-success"
-                : "clinical-feedback-error"
-            }`}
-            role="status"
-          >
-            {feedback}
-          </p>
-        )}
-
-        <div className="clinical-form-actions">
-          <button type="submit" className="primary-action">
-            Save Clinical Note
-          </button>
-
-          <button
-            type="button"
-            className="secondary-action"
-            onClick={resetForm}
-          >
-            Clear Form
-          </button>
-        </div>
+  return <div className="page-content clinical-page">
+    <div className="page-header"><h1>Clinical Notes</h1><button type="button" className="secondary-action" disabled={w.busy} onClick={() => { if (guard()) w.navigate(w.recordsLink); }}>← Back to Clinical Records</button></div>
+    <ClinicalFeedback workspace={w} /><PatientAndEncounters workspace={w} beforeChange={guard} />
+    {w.ready ? <>
+      <form onSubmit={event => { event.preventDefault(); setValidation(''); try { const payload = soapPayload(form, w.encounter.soapNote); if (!Object.keys(payload).length) { setValidation('No note changes to save.'); return; } w.run(() => api.saveSoap(w.encounterId, payload), 'Clinical note saved.'); } catch (error) { setValidation(error.message); } }}>
+        <section className="clinical-card"><div className="clinical-card-header"><h2>Clinical Note</h2></div>{w.encounter.status === 'COMPLETED' && <p>This visit is completed. Further note changes are saved as revisions.</p>}<fieldset className="clinical-api-fieldset" disabled={!editable}><SoapFields value={form} onChange={(field, value) => setForm(current => ({ ...current, [field]: value }))} /></fieldset></section>
+        {validation && <p className="clinical-feedback clinical-feedback-error" role="alert">{validation}</p>}
+        {w.canManage && <div className="clinical-form-actions"><button className="primary-action" disabled={!editable}>Save Clinical Note</button><button type="button" className="secondary-action" disabled={!editable} onClick={() => setForm(soapForm(w.encounter.soapNote))}>Discard Changes</button></div>}
       </form>
-
-      <section className="clinical-card clinical-history-section">
-        <div className="clinical-card-header">
-          <div>
-            <h2>Saved Clinical Notes</h2>
-            <p>
-              {savedNotes.length}{" "}
-              {savedNotes.length === 1 ? "record" : "records"}
-            </p>
-          </div>
-        </div>
-
-        {savedNotes.length === 0 ? (
-          <div className="clinical-empty-state">
-            No clinical notes saved yet.
-          </div>
-        ) : (
-          <div className="clinical-record-list">
-            {savedNotes.map((saved) => {
-              const isExpanded = expandedNoteId === saved.id;
-
-              return (
-                <article className="clinical-record-item" key={saved.id}>
-                  <div className="clinical-record-heading">
-                    <div>
-                      <strong>{saved.patientName}</strong>
-                      <p>
-                        {saved.patientId
-                          ? `Patient ID: ${saved.patientId} · `
-                          : ""}
-                        {saved.savedAt}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="clinical-text-button"
-                      onClick={() =>
-                        setExpandedNoteId(
-                          isExpanded ? null : saved.id
-                        )
-                      }
-                    >
-                      {isExpanded ? "Hide details" : "View note"}
-                    </button>
-                  </div>
-
-                  <p className="clinical-note-visit-id">
-                    {saved.visitId}
-                    {saved.diagnosis
-                      ? ` · ${saved.diagnosis.code} — ${saved.diagnosis.name}`
-                      : ""}
-                  </p>
-
-                  {isExpanded && (
-                    <div className="clinical-note-details">
-                      {soapSections.map((section) =>
-                        saved[section.key]?.trim() ? (
-                          <div
-                            className="clinical-record-item"
-                            key={section.key}
-                          >
-                            <strong>{section.label}</strong>
-                            <p>{saved[section.key]}</p>
-                          </div>
-                        ) : null
-                      )}
-
-                      {saved.attachments?.length > 0 && (
-                        <div className="clinical-record-item">
-                          <strong>Attachments</strong>
-                          {saved.attachments.map((file) => (
-                            <p key={file.id}>
-                              {file.name} · {(file.size / 1024).toFixed(1)} KB
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        )}
+      <section className="clinical-card"><div className="clinical-card-header"><h2>Recorded Diagnoses</h2></div>{w.encounter.diagnoses.map(row => <p key={row.id}>{row.code} — {row.description} · {row.diagnosisType}</p>)}{!w.encounter.diagnoses.length && <p>No diagnoses recorded.</p>}
+        {w.canManage && <><Icd10Lookup value={diagnosis} onChange={setDiagnosis} disabled={!editable || dirty} /><label className="clinical-form-field">Diagnosis type<select value={diagnosisType} disabled={!editable || dirty} onChange={event => setDiagnosisType(event.target.value)}><option value="PRIMARY">Primary</option><option value="SECONDARY">Secondary</option></select></label><button type="button" className="secondary-action" disabled={!editable || !diagnosis || dirty} onClick={() => w.run(() => api.createDiagnosis(w.encounterId, { code: diagnosis.code, diagnosisType }), 'Diagnosis saved.')}>Add diagnosis</button>{dirty && <p>Save or discard note changes before adding a diagnosis.</p>}</>}
       </section>
-    </div>
-  );
+      <section className="clinical-card"><div className="clinical-card-header"><h2>Visit Attachments</h2></div>{attachmentError ? <p role="alert">{attachmentError}</p> : attachments.length ? attachments.map(file => <p key={file.id}>{file.originalFileName} · {(Number(file.sizeBytes) / 1024).toFixed(1)} KB</p>) : <p>No saved attachment records.</p>}<p>Attachment upload and download are not enabled in this screen. Selecting a filename is not an upload.</p></section>
+      <EncounterActions workspace={w} dirty={dirty} />
+      <section className="clinical-card clinical-history-section clinical-api-history"><div className="clinical-card-header"><h2>Saved Note Revisions</h2></div>{historyError ? <p role="alert">{historyError}</p> : !versions ? <p role="status">Loading revisions…</p> : <>{!versions.data.length && <p>No note revisions saved yet.</p>}{versions.data.map(version => <details className="clinical-record-item" key={version.version}><summary>Version {version.version} · {instant(version.createdAt)} IST</summary>{soapSections.map(section => version[section.key] && <div key={section.key}><strong>{section.label}</strong><p>{version[section.key]}</p></div>)}<p>Saved by staff ID: {version.createdByUserId}</p></details>)}<div className="clinical-form-actions"><button disabled={versionPage <= 1} onClick={() => setVersionPage(value => value - 1)}>Newer revisions</button><span>{versions.meta.total} saved revisions · Page {versionPage}</span><button disabled={versionPage >= versions.meta.totalPages} onClick={() => setVersionPage(value => value + 1)}>Older revisions</button></div></>}
+      </section>
+    </> : !w.loading && !w.error && <NewEncounter workspace={w} />}
+  </div>;
 }

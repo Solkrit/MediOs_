@@ -87,14 +87,11 @@ import ComplianceSettingsPage
   from "../features/abdm/pages/ComplianceSettingsPage";
 
 // Clinical records
-import SoapNoteEntryPage
-  from "../features/clinicalRecords/pages/SoapNoteEntryPage";
+const SoapNoteEntryPage = lazy(() => import("../features/clinicalRecords/pages/SoapNoteEntryPage"));
 
-import PrescriptionBuilderPage
-  from "../features/clinicalRecords/pages/PrescriptionBuilderPage";
+const PrescriptionBuilderPage = lazy(() => import("../features/clinicalRecords/pages/PrescriptionBuilderPage"));
 
-import ClinicalRecordsPage
-  from "../features/clinicalRecords/pages/ClinicalRecordsPage";
+const ClinicalRecordsPage = lazy(() => import("../features/clinicalRecords/pages/ClinicalRecordsPage"));
 
 // Insurance
 import ClaimsDashboardPage
@@ -299,17 +296,17 @@ const StaffRoutes = () => {
         {/* Clinical records */}
         <Route
           path="clinical-records"
-          element={<ClinicalRecordsPage />}
+          element={<Suspense fallback={<p role="status">Loading clinical records...</p>}><ClinicalRecordsPage /></Suspense>}
         />
 
         <Route
           path="clinical-records/notes"
-          element={<SoapNoteEntryPage />}
+          element={<Suspense fallback={<p role="status">Loading clinical notes...</p>}><SoapNoteEntryPage /></Suspense>}
         />
 
         <Route
           path="clinical-records/prescriptions"
-          element={<PrescriptionBuilderPage />}
+          element={<Suspense fallback={<p role="status">Loading prescriptions...</p>}><PrescriptionBuilderPage /></Suspense>}
         />
 
         {/* Follow-up */}
