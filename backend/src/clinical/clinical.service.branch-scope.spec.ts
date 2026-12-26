@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   NotFoundException,
 } from '@nestjs/common';
@@ -8,6 +9,7 @@ import {
   ClinicalEncounterType,
   IpdAdmissionStatus,
   PrescriptionStatus,
+  Prisma,
 } from '@prisma/client';
 import { AuditService } from '../audit/audit.service';
 import { PrismaService } from '../common/prisma/prisma.service';
@@ -312,6 +314,15 @@ describe('ClinicalService branch scope', () => {
       const updated = await service.completeEncounter(branchUser, 'enc-a');
 
       expect(updated.status).toBe(ClinicalEncounterStatus.COMPLETED);
+      expect(prisma.clinicalEncounter.update.mock.calls[0][0].where).toEqual({ id: 'enc-a', hospitalId, branchId: branchA, status: ClinicalEncounterStatus.OPEN });
+    });
+
+    it('rejects completion or cancellation after another terminal transition commits', async () => {
+      prisma.clinicalEncounter.findUnique.mockResolvedValue(openEncounter);
+      prisma.clinicalEncounter.update.mockRejectedValue(new Prisma.PrismaClientKnownRequestError('Status changed', { code: 'P2025', clientVersion: 'test' }));
+      await expect(service.completeEncounter(branchUser, 'enc-a')).rejects.toThrow(ConflictException);
+      await expect(service.cancelEncounter(branchUser, 'enc-a')).rejects.toThrow(ConflictException);
+      expect(auditService.log).not.toHaveBeenCalled();
     });
 
     it('denies branch user completing another branch encounter', async () => {

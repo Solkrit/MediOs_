@@ -69,7 +69,7 @@ const encounterInclude = {
   soapNote: true,
   diagnoses: { orderBy: { createdAt: 'asc' as const } },
   prescriptions: {
-    include: { items: true, safetyEvaluation: { include: { findings: true } } },
+    include: { items: true },
     orderBy: { createdAt: 'desc' as const },
   },
 } satisfies Prisma.ClinicalEncounterInclude;
@@ -138,7 +138,10 @@ export class ClinicalService {
   private async findOwnedEncounter(user: AuthenticatedUser, encounterId: string) {
     const encounter = await this.prisma.clinicalEncounter.findUnique({
       where: { id: encounterId },
-      include: encounterInclude,
+      include: {
+        ...encounterInclude,
+        prescriptions: { ...encounterInclude.prescriptions, include: { items: true, safetyEvaluation: { include: { findings: true } } } },
+      },
     });
 
     if (!encounter || encounter.hospitalId !== user.hospitalId) {
@@ -362,12 +365,15 @@ export class ClinicalService {
     }
 
     const updated = await this.prisma.clinicalEncounter.update({
-      where: { id: encounterId },
+      where: { id: encounterId, hospitalId: user.hospitalId, branchId: encounter.branchId, status: encounter.status },
       data: {
         status: ClinicalEncounterStatus.COMPLETED,
         endedAt: new Date(),
       },
       include: encounterInclude,
+    }).catch((error: unknown) => {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') throw new ConflictException('Encounter changed. Refresh before completing this visit.');
+      throw error;
     });
 
     await this.auditService.log({
@@ -393,9 +399,12 @@ export class ClinicalService {
     }
 
     const updated = await this.prisma.clinicalEncounter.update({
-      where: { id: encounterId },
+      where: { id: encounterId, hospitalId: user.hospitalId, branchId: encounter.branchId, status: encounter.status },
       data: { status: ClinicalEncounterStatus.CANCELLED },
       include: encounterInclude,
+    }).catch((error: unknown) => {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') throw new ConflictException('Encounter changed. Refresh before cancelling this visit.');
+      throw error;
     });
 
     await this.auditService.log({

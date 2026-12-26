@@ -88,4 +88,10 @@ describe('ClinicalService sensitive read audits', () => {
       }),
     );
   });
+
+  it('keeps staff safety evaluations out of the existing patient-portal response', async () => {
+    await service.getPatientClinicalRecordsForPortal({ hospitalId, branchId }, patientId);
+    const model = prisma.clinicalEncounter as { findMany: jest.Mock };
+    expect(model.findMany.mock.calls[0][0].include.prescriptions.include).toEqual({ items: true });
+  });
 });

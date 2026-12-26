@@ -293,6 +293,8 @@ describe('Clinical prescription C3.1 integration', () => {
     expect(reloaded.safetyEvaluation).not.toBeNull();
     expect(reloaded.safetyEvaluation!.interactionAdapterStatus).toBe('UNAVAILABLE');
     expect(Array.isArray(reloaded.safetyEvaluation!.findings)).toBe(true);
+    const encounterRead = await clinicalService.getEncounter(user(), encounterId);
+    expect(encounterRead.prescriptions.find(row => row.id === rx.id)?.safetyEvaluation?.interactionAdapterStatus).toBe('UNAVAILABLE');
 
     const outbox = await prisma.domainEventOutbox.findFirstOrThrow({
       where: {
