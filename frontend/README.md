@@ -1,5 +1,7 @@
 # SwasthOS Frontend
 
+Connected workflow: [Billing and invoice integration](BILLING.md).
+
 
 ## Getting started
 
