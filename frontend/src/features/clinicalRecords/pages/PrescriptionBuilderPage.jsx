@@ -1,373 +1,54 @@
+import { useEffect, useState } from 'react';
+import { clinicalRecordsService as api } from '../../../services/clinicalRecordsService.js';
+import { ClinicalFeedback, PatientAndEncounters, useClinicalWorkspace } from '../ClinicalWorkspace.jsx';
+import { prescriptionPayload } from '../clinicalData.js';
+import { instant } from '../../operations/operationsData.js';
 
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+const blankMedicine = () => ({ medicationName: '', clinicalDrugId: '', dosage: '', frequency: '', duration: '', route: '', quantity: '', instructions: '' });
 
+function SafetyDetails({ prescription }) {
+  const safety = prescription.safetyEvaluation;
+  return <div className="clinical-api-history"><p>Interaction check at save: {safety ? safety.interactionAdapterStatus === 'OK' ? 'Provider available' : safety.interactionAdapterStatus === 'ERROR' ? 'Provider error — checks incomplete' : 'Unavailable — checks incomplete' : 'No saved safety evaluation'}</p>{safety?.findings?.map(finding => <p key={finding.id}><strong>{finding.severity}: </strong>{finding.summary}{finding.overridden ? ` · Override recorded: ${finding.overrideReason || 'Reason not recorded'}` : ''}</p>)}<p>Saved checks do not replace the prescriber’s clinical review.</p></div>;
+}
 
+export default function PrescriptionBuilderPage() {
+  const w = useClinicalWorkspace();
+  const [medicine, setMedicine] = useState(blankMedicine), [medicines, setMedicines] = useState([]), [notes, setNotes] = useState('');
+  const [drugs, setDrugs] = useState([]), [drugError, setDrugError] = useState(''), [validation, setValidation] = useState('');
+  const editable = w.ready && w.canManage && !w.busy && !w.uncertain && w.encounter.status !== 'CANCELLED';
+  const dirty = medicines.length > 0 || Object.values(medicine).some(Boolean) || !!notes;
+  const guard = () => !dirty || window.confirm('Discard the unsaved prescription?');
+  useEffect(() => { setMedicine(blankMedicine()); setMedicines([]); setNotes(''); setValidation(''); }, [w.encounterId, w.patientId]);
+  useEffect(() => {
+    let active = true;
+    api.drugs().then(rows => { if (!Array.isArray(rows)) throw new Error('Invalid drug catalogue response.'); if (active) setDrugs(rows); }).catch(error => { if (active) setDrugError(error.message); });
+    return () => { active = false; };
+  }, []);
+  function addMedicine() {
+    try { prescriptionPayload([medicine]); setMedicines(current => [...current, { ...medicine, id: crypto.randomUUID() }]); setMedicine(blankMedicine()); setValidation(''); }
+    catch (error) { setValidation(error.message); }
+  }
 
-
-const initialMedicine = {
-  name: "",
-  dosage: "",
-  frequency: "",
-  duration: "",
-  instructions: "",
-};
-
-const PrescriptionBuilderPage = () => {
-
-  const navigate = useNavigate();
-  const [patientName, setPatientName] = useState("");
-  const [patientId, setPatientId] = useState("");
-  const [diagnosis, setDiagnosis] = useState("");
-  const [medicines, setMedicines] = useState([]);
-  const [medicine, setMedicine] = useState(initialMedicine);
-  const [prescriptions, setPrescriptions] = useState([]);
-  const [savedPrescriptionId, setSavedPrescriptionId] = useState(null);
-  const [feedback, setFeedback] = useState("");
-
-  const updateMedicine = (field, value) => {
-    setMedicine((current) => ({
-      ...current,
-      [field]: value,
-    }));
-  };
-
-  const addMedicine = () => {
-    if (
-      !medicine.name.trim() ||
-      !medicine.dosage.trim() ||
-      !medicine.frequency.trim() ||
-      !medicine.duration.trim()
-    ) {
-      setFeedback("Please complete the medicine name, dosage, frequency and duration.");
-      return;
-    }
-
-    setMedicines((current) => [
-      ...current,
-      { ...medicine, id: `${Date.now()}-${current.length}` },
-    ]);
-
-    setMedicine(initialMedicine);
-    setFeedback("");
-    setSavedPrescriptionId(null);
-  };
-
-  const removeMedicine = (id) => {
-    setMedicines((current) => current.filter((item) => item.id !== id));
-    setSavedPrescriptionId(null);
-    setFeedback("");
-  };
-
-  const savePrescription = (event) => {
-    event.preventDefault();
-
-    if (!patientName.trim()) {
-      setFeedback("Please enter the patient's name.");
-      return;
-    }
-
-    if (medicines.length === 0) {
-      setFeedback("Add at least one medicine before saving.");
-      return;
-    }
-
-    const prescription = {
-      id: `RX-${Date.now()}`,
-      patientName: patientName.trim(),
-      patientId: patientId.trim(),
-      diagnosis: diagnosis.trim(),
-      medicines: medicines.map(({ id, ...item }) => ({ ...item })),
-      date: new Date().toLocaleDateString(),
-    };
-
-    setPrescriptions((current) => [prescription, ...current]);
-    setSavedPrescriptionId(prescription.id);
-    setFeedback("Prescription saved successfully.");
-  };
-
-  const startNewPrescription = () => {
-    setPatientName("");
-    setPatientId("");
-    setDiagnosis("");
-    setMedicines([]);
-    setMedicine(initialMedicine);
-    setSavedPrescriptionId(null);
-    setFeedback("");
-  };
-
-  const isSaved = savedPrescriptionId !== null;
-
-  return (
-    <div className="page-content clinical-page">
-      <div className="page-header">
-        <div>
-          <h1>Prescriptions</h1>
-         
-        </div>
-
-        <button
-  type="button"
-  className="secondary-action"
-  onClick={() => navigate("/staff/clinical-records")}
->
-  ← Back to Clinical Records
-</button>
-
-        {isSaved && (
-          <button
-            type="button"
-            className="secondary-action"
-            onClick={startNewPrescription}
-          >
-            + New Prescription
-          </button>
-        )}
-      </div>
-
-      <form onSubmit={savePrescription}>
-        <section className="clinical-card">
-          <div className="clinical-card-header">
-            <h2>Patient Details</h2>
-          </div>
-
-          <div className="clinical-form-grid">
-            <div className="clinical-form-field">
-              <label htmlFor="prescription-patient-name">
-                Patient Name *
-              </label>
-              <input
-                id="prescription-patient-name"
-                type="text"
-                value={patientName}
-                onChange={(event) => {
-                  setPatientName(event.target.value);
-                  setSavedPrescriptionId(null);
-                }}
-               
-                required
-                disabled={isSaved}
-              />
-            </div>
-
-            <div className="clinical-form-field">
-              <label htmlFor="prescription-patient-id">
-                Patient ID
-              </label>
-              <input
-                id="prescription-patient-id"
-                type="text"
-                value={patientId}
-                onChange={(event) => {
-                  setPatientId(event.target.value);
-                  setSavedPrescriptionId(null);
-                }}
-            
-                disabled={isSaved}
-              />
-            </div>
-
-            <div className="clinical-form-field">
-              <label htmlFor="prescription-diagnosis">Diagnosis</label>
-              <input
-                id="prescription-diagnosis"
-                type="text"
-                value={diagnosis}
-                onChange={(event) => {
-                  setDiagnosis(event.target.value);
-                  setSavedPrescriptionId(null);
-                }}
-          
-                disabled={isSaved}
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className="clinical-card">
-          <div className="clinical-card-header">
-            <h2>Medicine Details</h2>
-          </div>
-
-          {!isSaved && (
-            <>
-              <div className="clinical-form-grid">
-                <div className="clinical-form-field">
-                  <label htmlFor="medicine-name">Medicine Name *</label>
-                  <input
-                    id="medicine-name"
-                    value={medicine.name}
-                    onChange={(event) =>
-                      updateMedicine("name", event.target.value)
-                    }
-                  
-                  />
-                </div>
-
-                <div className="clinical-form-field">
-                  <label htmlFor="medicine-dosage">Dosage *</label>
-                  <input
-                    id="medicine-dosage"
-                    value={medicine.dosage}
-                    onChange={(event) =>
-                      updateMedicine("dosage", event.target.value)
-                    }
-                  />
-                </div>
-
-                <div className="clinical-form-field">
-                  <label htmlFor="medicine-frequency">Frequency *</label>
-                  <input
-                    id="medicine-frequency"
-                    value={medicine.frequency}
-                    onChange={(event) =>
-                      updateMedicine("frequency", event.target.value)
-                    }
-                  />
-                </div>
-
-                <div className="clinical-form-field">
-                  <label htmlFor="medicine-duration">Duration *</label>
-                  <input
-                    id="medicine-duration"
-                    value={medicine.duration}
-                    onChange={(event) =>
-                      updateMedicine("duration", event.target.value)
-                    }
-                  />
-                </div>
-
-                <div className="clinical-form-field">
-                  <label htmlFor="medicine-instructions">
-                    Instructions
-                  </label>
-                  <input
-                    id="medicine-instructions"
-                    value={medicine.instructions}
-                    onChange={(event) =>
-                      updateMedicine("instructions", event.target.value)
-                    }
-                  />
-                </div>
-              </div>
-
-              <div className="clinical-form-actions">
-                <button
-                  type="button"
-                  className="secondary-action"
-                  onClick={addMedicine}
-                >
-                  + Add Medicine
-                </button>
-              </div>
-            </>
-          )}
-
-          {medicines.length > 0 ? (
-            <div className="clinical-record-list">
-              {medicines.map((item, index) => (
-                <div className="clinical-record-item" key={item.id}>
-                  <div className="clinical-record-heading">
-                    <strong>
-                      {index + 1}. {item.name}
-                    </strong>
-
-                    {!isSaved && (
-                      <button
-                        type="button"
-                        className="clinical-text-button"
-                        onClick={() => removeMedicine(item.id)}
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-
-                  <p>
-                    {item.dosage} · {item.frequency} · {item.duration}
-                  </p>
-
-                  {item.instructions && <p>{item.instructions}</p>}
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="clinical-empty-state">
-              No medicines added yet.
-            </div>
-          )}
-        </section>
-
-        {feedback && (
-          <p
-            className={
-              isSaved
-                ? "clinical-feedback clinical-feedback-success"
-                : "clinical-feedback clinical-feedback-error"
-            }
-            role="status"
-          >
-            {feedback}
-          </p>
-        )}
-
-        {!isSaved && (
-          <div className="clinical-form-actions">
-            <button
-              type="submit"
-              className="primary-action"
-              disabled={!patientName.trim() || medicines.length === 0}
-            >
-              Save Prescription
-            </button>
-          </div>
-        )}
-      </form>
-
-      {prescriptions.length > 0 && (
-        <section className="clinical-card">
-          <div className="clinical-card-header">
-            <h2>Saved Prescriptions</h2>
-          </div>
-
-          <div className="clinical-record-list">
-            {prescriptions.map((prescription) => (
-              <div className="clinical-record-item" key={prescription.id}>
-                <div className="clinical-record-heading">
-                  <strong>{prescription.patientName}</strong>
-                  <span>{prescription.date}</span>
-                </div>
-
-                <p>
-                  {prescription.id}
-                  {prescription.patientId
-                    ? ` · Patient ID: ${prescription.patientId}`
-                    : ""}
-                </p>
-
-                {prescription.diagnosis && (
-                  <p>Diagnosis: {prescription.diagnosis}</p>
-                )}
-
-                <p>
-                  {prescription.medicines.length} medicine
-                  {prescription.medicines.length === 1 ? "" : "s"}
-                </p>
-
-                {prescription.medicines.map((item, index) => (
-                  <p key={`${prescription.id}-${index}`}>
-                    {item.name} — {item.dosage}, {item.frequency},{" "}
-                    {item.duration}
-                    {item.instructions ? ` · ${item.instructions}` : ""}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
-  );
-};
-
-export default PrescriptionBuilderPage;
+  return <div className="page-content clinical-page"><div className="page-header"><h1>Prescriptions</h1><button type="button" className="secondary-action" disabled={w.busy} onClick={() => { if (guard()) w.navigate(w.recordsLink); }}>← Back to Clinical Records</button></div>
+    <ClinicalFeedback workspace={w} /><PatientAndEncounters workspace={w} beforeChange={guard} />
+    {!w.ready && !w.loading && <p>Select an existing clinical visit above. Start a new visit from Clinical Notes when needed.</p>}
+    {w.ready && <>
+      <section className="clinical-card"><div className="clinical-card-header"><h2>Recorded Diagnoses</h2></div>{w.encounter.diagnoses.length ? w.encounter.diagnoses.map(row => <p key={row.id}>{row.code} — {row.description}</p>) : <p>No diagnoses recorded for this visit.</p>}<button className="secondary-action" disabled={w.busy} onClick={() => { if (guard()) w.navigate(w.link('notes')); }}>Open clinical note</button></section>
+      {w.canManage && <form onSubmit={event => {
+        event.preventDefault(); setValidation('');
+        try { const body = prescriptionPayload(medicines, notes); w.run(() => api.createPrescription(w.encounterId, body), 'Prescription saved.', () => { setMedicines([]); setMedicine(blankMedicine()); setNotes(''); }); } catch (error) { setValidation(error.message); }
+      }}><section className="clinical-card"><div className="clinical-card-header"><h2>Medicine Details</h2></div>
+        <fieldset className="clinical-api-fieldset" disabled={!editable}>
+          <div className="clinical-form-grid"><label className="clinical-form-field">Hospital drug catalogue<select value={medicine.clinicalDrugId} onChange={event => { const selected = drugs.find(row => row.id === event.target.value); setMedicine(current => ({ ...current, clinicalDrugId: selected?.id || '', medicationName: selected?.genericName || '', route: selected?.route || '' })); }}><option value="">Enter a medicine manually, or select a catalogue entry</option>{drugs.map(drug => <option key={drug.id} value={drug.id}>{[drug.genericName, drug.brandName, drug.strength, drug.dosageForm].filter(Boolean).join(' · ')}</option>)}</select></label>
+            {[['medicationName', 'Medicine Name *'], ['dosage', 'Dosage *'], ['frequency', 'Frequency *'], ['duration', 'Duration *'], ['route', 'Route'], ['quantity', 'Quantity'], ['instructions', 'Instructions']].map(([field, title]) => <label className="clinical-form-field" key={field}>{title}<input type={field === 'quantity' ? 'number' : 'text'} min={field === 'quantity' ? 1 : undefined} step={field === 'quantity' ? 1 : undefined} value={medicine[field]} onChange={event => setMedicine(current => ({ ...current, [field]: event.target.value, ...(field === 'medicationName' ? { clinicalDrugId: '' } : {}) }))} /></label>)}</div>
+          {drugError && <p role="alert">Drug catalogue unavailable: {drugError}</p>}<p>No dose, frequency or duration is suggested automatically. Manual medicine names may not resolve to the catalogue and safety checks may be incomplete.</p>
+          <div className="clinical-form-actions"><button type="button" className="secondary-action" onClick={addMedicine}>+ Add Medicine</button></div>
+          <div className="clinical-record-list">{medicines.map((item, index) => <div className="clinical-record-item" key={item.id}><div className="clinical-record-heading"><strong>{index + 1}. {item.medicationName}</strong><button type="button" className="clinical-text-button" onClick={() => setMedicines(current => current.filter(row => row.id !== item.id))}>Remove</button></div><p>{item.dosage} · {item.frequency} · {item.duration}{item.quantity ? ` · Quantity ${item.quantity}` : ''}</p><p>{item.instructions}</p></div>)}{!medicines.length && <p className="clinical-empty-state">No medicines added yet.</p>}</div>
+          <label className="clinical-form-field">Prescription notes<textarea value={notes} onChange={event => setNotes(event.target.value)} /></label>
+          {validation && <p role="alert">{validation}</p>}<div className="clinical-form-actions"><button className="primary-action" disabled={!medicines.length}>Save Prescription</button></div>
+        </fieldset>
+      </section></form>}
+      <section className="clinical-card"><div className="clinical-card-header"><h2>Saved Prescriptions</h2></div>{!w.encounter.prescriptions.length && <p>No prescriptions saved for this encounter.</p>}{w.encounter.prescriptions.map(rx => <article className="clinical-record-item" key={rx.id}><div className="clinical-record-heading"><strong>{rx.id}</strong><span>{rx.status} · {instant(rx.createdAt)} IST</span></div>{rx.items.map(item => <p key={item.id}>{item.medicationName} — {[item.dosage, item.frequency, item.duration, item.route, item.quantity ? `Quantity ${item.quantity}` : ''].filter(Boolean).join(' · ')}{item.instructions ? ` · ${item.instructions}` : ''}</p>)}{rx.notes && <p>{rx.notes}</p>}<SafetyDetails prescription={rx} />{w.canManage && rx.status === 'ACTIVE' && <button className="secondary-action" disabled={w.busy || dirty || w.uncertain} onClick={() => { if (window.confirm('Cancel this prescription?')) w.run(() => api.cancelPrescription(rx.id), 'Prescription cancelled.'); }}>Cancel prescription</button>}</article>)}</section>
+    </>}
+  </div>;
+}
