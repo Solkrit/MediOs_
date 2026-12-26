@@ -38,8 +38,7 @@ import BroadcastComposerPage
   from "../features/whatsapp/pages/BroadcastComposerPage";
 
 // Billing
-import InvoiceBuilderPage
-  from "../features/billing/pages/InvoiceBuilderPage";
+const InvoiceBuilderPage = lazy(() => import("../features/billing/pages/InvoiceBuilderPage"));
 
 // Attendance
 import AttendanceDashboardPage
@@ -203,7 +202,7 @@ const StaffRoutes = () => {
         {/* Billing */}
         <Route
           path="billing"
-          element={<InvoiceBuilderPage />}
+          element={<Suspense fallback={<p role="status">Loading billing...</p>}><InvoiceBuilderPage /></Suspense>}
         />
 
       
