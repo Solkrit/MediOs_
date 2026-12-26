@@ -221,6 +221,17 @@ describe('ClinicalService branch scope', () => {
       );
     });
 
+    it('keeps a context-free encounter in its creator branch', async () => {
+      const encounter = await service.createEncounter(branchUser, { patientId, encounterType: ClinicalEncounterType.EMERGENCY });
+      expect(encounter.branchId).toBe(branchA);
+    });
+
+    it('keeps a hospital-wide creator encounter in the patient branch when present', async () => {
+      prisma.patient.findUnique.mockResolvedValue({ id: patientId, hospitalId, branchId: branchB, mergedIntoPatientId: null });
+      const encounter = await service.createEncounter(hospitalWideUser, { patientId, encounterType: ClinicalEncounterType.EMERGENCY });
+      expect(encounter.branchId).toBe(branchB);
+    });
+
     it('denies branch user creating encounter from another branch appointment', async () => {
       prisma.appointment.findUnique.mockResolvedValue({
         id: appointmentId,

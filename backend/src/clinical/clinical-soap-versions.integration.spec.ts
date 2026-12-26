@@ -399,6 +399,17 @@ describe('Clinical SOAP version history', () => {
   });
 
   describe('concurrency', () => {
+    itDb('rejects a SOAP save if cancellation committed after the initial encounter read', async () => {
+      const stale = await prisma.clinicalEncounter.create({ data: { hospitalId, branchId, patientId, providerUserId: userId, encounterType: ClinicalEncounterType.EMERGENCY, status: ClinicalEncounterStatus.OPEN } });
+      await prisma.clinicalEncounter.update({ where: { id: stale.id }, data: { status: ClinicalEncounterStatus.CANCELLED } });
+      const read = jest.spyOn(prisma.clinicalEncounter, 'findUnique').mockResolvedValueOnce(stale as never);
+      try {
+        await expect(clinicalService.createOrUpdateSoap(hospitalWideUser(), stale.id, { plan: 'Must not persist after cancellation' })).rejects.toThrow('Cancelled encounters cannot be modified');
+        expect(await prisma.clinicalSoapNote.count({ where: { encounterId: stale.id } })).toBe(0);
+        expect(await prisma.clinicalSoapNoteVersion.count({ where: { encounterId: stale.id } })).toBe(0);
+      } finally { read.mockRestore(); }
+    });
+
     itDb('serializes concurrent updates into distinct versions', async () => {
       const enc = await prisma.clinicalEncounter.create({
         data: {

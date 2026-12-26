@@ -195,7 +195,7 @@ export class ClinicalService {
   }
 
   async createEncounter(user: AuthenticatedUser, dto: CreateEncounterDto) {
-    await this.validatePatient(user, dto.patientId);
+    const patient = await this.validatePatient(user, dto.patientId);
     await this.validateProvider(user, user.sub);
 
     if (dto.appointmentId && dto.ipdAdmissionId) {
@@ -212,7 +212,8 @@ export class ClinicalService {
       throw new BadRequestException('IPD encounters require an ipdAdmissionId');
     }
 
-    let branchId: string | null = null;
+    // A context-free encounter must remain visible within its creator's scope.
+    let branchId: string | null = user.branchId ?? patient.branchId ?? null;
 
     if (dto.appointmentId) {
       const appointment = await this.prisma.appointment.findUnique({
@@ -420,6 +421,13 @@ export class ClinicalService {
 
     const outcome = await this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT id FROM "ClinicalEncounter" WHERE id = ${encounterId} FOR UPDATE`;
+
+      // Cancellation or a scope change may have committed while this request
+      // waited for the encounter lock. Recheck before writing clinical content.
+      const lockedEncounter = await tx.clinicalEncounter.findUniqueOrThrow({ where: { id: encounterId } });
+      if (lockedEncounter.hospitalId !== user.hospitalId) throw new NotFoundException('Clinical encounter not found');
+      assertBranchAccess(user, lockedEncounter.branchId);
+      this.assertEncounterModifiable(lockedEncounter.status);
 
       const existing = await tx.clinicalSoapNote.findUnique({
         where: { encounterId },
