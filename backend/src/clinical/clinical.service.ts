@@ -783,6 +783,11 @@ export class ClinicalService {
     );
 
     const result = await this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT id FROM "ClinicalEncounter" WHERE id = ${encounterId} FOR UPDATE`;
+      const currentEncounter = await tx.clinicalEncounter.findUniqueOrThrow({ where: { id: encounterId } });
+      if (currentEncounter.hospitalId !== user.hospitalId) throw new NotFoundException('Clinical encounter not found');
+      assertBranchAccess(user, currentEncounter.branchId);
+      this.assertEncounterModifiable(currentEncounter.status);
       const prescription = await tx.prescription.create({
         data: {
           hospitalId: user.hospitalId,

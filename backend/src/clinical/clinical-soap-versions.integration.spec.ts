@@ -410,6 +410,16 @@ describe('Clinical SOAP version history', () => {
       } finally { read.mockRestore(); }
     });
 
+    itDb('rejects a prescription if cancellation committed after the initial encounter read', async () => {
+      const stale = await prisma.clinicalEncounter.create({ data: { hospitalId, branchId, patientId, providerUserId: userId, encounterType: ClinicalEncounterType.EMERGENCY, status: ClinicalEncounterStatus.OPEN } });
+      await prisma.clinicalEncounter.update({ where: { id: stale.id }, data: { status: ClinicalEncounterStatus.CANCELLED } });
+      const read = jest.spyOn(prisma.clinicalEncounter, 'findUnique').mockResolvedValueOnce(stale as never);
+      try {
+        await expect(clinicalService.createPrescription(hospitalWideUser(), stale.id, { items: [{ medicationName: 'Fictional QA medication' }] })).rejects.toThrow('Cancelled encounters cannot be modified');
+        expect(await prisma.prescription.count({ where: { encounterId: stale.id } })).toBe(0);
+      } finally { read.mockRestore(); }
+    });
+
     itDb('serializes concurrent updates into distinct versions', async () => {
       const enc = await prisma.clinicalEncounter.create({
         data: {
