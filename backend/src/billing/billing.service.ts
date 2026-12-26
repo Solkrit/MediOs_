@@ -546,6 +546,7 @@ export class BillingService {
       return tx.invoice.update({
         where: {
           id: invoiceId,
+          status: InvoiceStatus.DRAFT,
         },
         data: {
           ...(nextBranchId !== undefined && { branchId: nextBranchId }),
@@ -584,6 +585,11 @@ export class BillingService {
         },
         include: invoiceInclude,
       });
+    }).catch((error: unknown) => {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        throw new ConflictException('Invoice changed while saving. Refresh the invoice before retrying.');
+      }
+      throw error;
     });
 
     await this.auditService.log({
@@ -625,6 +631,7 @@ export class BillingService {
     const updatedInvoice = await this.prisma.invoice.update({
       where: {
         id: invoiceId,
+        status: existing.status,
       },
       data: {
         status: dto.status,
@@ -632,6 +639,11 @@ export class BillingService {
         ...(dto.status === InvoiceStatus.PAID && { paidAt: now }),
       },
       include: invoiceInclude,
+    }).catch((error: unknown) => {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        throw new ConflictException('Invoice status changed. Refresh the invoice before retrying.');
+      }
+      throw error;
     });
 
     const statusMetadata: Prisma.InputJsonObject = {
